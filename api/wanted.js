@@ -104,6 +104,25 @@ module.exports = async (req, res) => {
       return res.status(200).json({ mine: all.filter((x) => x.uid === user.id).sort((a, b) => b.at - a.at).map(forPlayer) });
     }
 
+    // ---------- Équipe : vente directe (sans demande, sans message Discord) ----------
+    if (action === "addsale") {
+      if (!isAdmin) return res.status(403).json({ error: "Réservé à l'équipe TropiTaffs." });
+      const mon = BY_ID.get(str(body.id, 30));
+      if (!mon) return res.status(400).json({ error: "Pokémon inconnu." });
+      const iv = Array.isArray(body.iv) && body.iv.length === 6 ? body.iv.map((v) => Math.floor(Number(v))) : null;
+      if (!iv || iv.some((v) => !(v >= 0 && v <= 31))) return res.status(400).json({ error: "IV invalides (entre 0 et 31)." });
+      const p = Math.floor(Number(body.price));
+      if (!(p >= 1 && p <= 100000000)) return res.status(400).json({ error: "Prix de vente invalide." });
+      const ab = str(body.ability, 40), isTc = !!(mon.tc && ab === mon.tc);
+      const now = Date.now(), seller = user.global_name || user.username;
+      const w = { id: crypto.randomBytes(4).toString("hex"), at: now, uid: user.id, name: user.username, mc: str(body.mc, 16) || "Vente directe",
+        n: mon.n, pid: mon.id, pokemon: mon.fr, shiny: body.shiny === true, iv, talent: ab ? (isTc ? `${ab} (talent caché)` : ab) : "Peu importe", tc: isTc,
+        price: p, difficulty: difficulty(mon.id, iv, isTc, false), rarity: rLabel(mon.r), notes: "Vente directe", status: "sold",
+        soldPrice: p, soldAt: now, seller, hunter: seller, hunterId: user.id, direct: true };
+      await save(w);
+      return res.status(200).json({ ok: true, id: w.id });
+    }
+
     // ---------- Équipe ----------
     if (["list", "take", "release", "sold", "reopen", "remove"].includes(action)) {
       if (!isAdmin) return res.status(403).json({ error: "Réservé à l'équipe TropiTaffs." });
