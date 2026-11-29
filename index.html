@@ -20,6 +20,29 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.mkbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px;margin-bottom:16px}.mkbar label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.mkbar select,.mkbar input{font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}#mkMc{width:170px}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mkc{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s;position:relative}
+.mkc:hover{transform:translateY(-2px);box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 12%,transparent)}
+.mkc.sold{opacity:.62}.mkc.sold:hover{transform:none;box-shadow:none}
+.mktop{display:flex;gap:10px;align-items:center}.mktop>div{min-width:0}.mkimg{width:96px;height:96px;border-radius:10px;image-rendering:pixelated;flex:none;background:#2b2b2b;object-fit:cover}
+.mkname{font-weight:800;font-size:17px;line-height:1.15}.mkname .g{font-weight:700}.g.m{color:#3b82f6}.g.f{color:#e0457b}
+.mkmeta{font-size:13px;color:var(--mute);line-height:1.45}.mktc{display:inline-block;background:#7c3aed;color:#fff;border-radius:6px;padding:0 5px;font-size:11px;font-weight:800;margin-left:4px;vertical-align:1px}
+.mkiv{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.mkiv div{border-radius:7px;background:var(--sand);text-align:center;padding:3px 0;font-size:11px;color:var(--mute);line-height:1.2}
+.mkiv b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}.mkiv .p{background:#f2b134}.mkiv .p,.mkiv .p b{color:#1b1f2a}
+.mkavg{display:inline-block;font-size:12px;font-weight:800;background:var(--sea);color:#fff;border-radius:999px;padding:1px 8px;margin-top:4px}
+.mkmoves{font-size:12px;color:var(--mute)}
+.mkact{margin-top:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mkact input{flex:1 1 90px;min-width:0;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mkact .btn{padding:6px 14px;min-height:40px;font-size:15px}.mkc .btn[data-mklogin]{font-size:14px;min-height:40px}.mkst{font-size:13px;font-weight:700;border-radius:10px;padding:7px 10px;width:100%;line-height:1.35}
+.mkst.pending{background:color-mix(in srgb,#f2b134 22%,var(--card))}.mkst.accepted{background:color-mix(in srgb,var(--ok) 22%,var(--card))}.mkst.refused{background:color-mix(in srgb,var(--red) 14%,var(--card))}.mkst.soldx{background:var(--sand);color:var(--mute)}
+.mkst .linkbtn{font-weight:700}.mkcount{font-size:12px;color:var(--mute)}
+.mkadm{background:var(--card);border:3px solid #1b1f2a;border-radius:14px;padding:14px 16px;margin-bottom:16px}.mkadm h3{margin:0 0 8px}
+.mkadm table{width:100%;border-collapse:collapse;font-size:14px}.mkadm td,.mkadm th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.mkadm td.n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mkadm .btn{padding:4px 10px;font-size:13px;min-height:32px;box-shadow:0 2px 0 #1b1f2a}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}.mkadm .best{background:color-mix(in srgb,#f2b134 14%,transparent)}
+.mktoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1b1f2a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;z-index:50;max-width:92vw;text-align:center;pointer-events:none}
+.mktoast.on{opacity:1;transform:translateX(-50%) translateY(0)}.mktoast.err{background:var(--red)}
+
 .pkcost{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.pkcost b{font-size:18px}.pkwarn{margin-top:6px;font-weight:700;color:var(--red)}
 html{scroll-padding-top:84px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -188,7 +211,7 @@ footer a{color:#ffcf7a}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo-sm.png" alt="TropiTaffs" width="96" height="56"></a>
-  <nav><a href="#services">Services</a><a href="#commande">Commander</a><a href="#pokemon">Pokémon</a><a href="#pkMine" id="navMine" class="navmine" hidden>Mes demandes</a><a href="#loterie">Loterie</a><a href="#infos">Infos</a><a href="#contact">Contact</a><span id="me"></span><button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Couper le son">🔊</button></nav>
+  <nav><a href="#services">Services</a><a href="#commande">Commander</a><a href="#pokemon">Pokémon</a><a href="#marche">Marché</a><a href="#pkMine" id="navMine" class="navmine" hidden>Mes demandes</a><a href="#loterie">Loterie</a><a href="#infos">Infos</a><a href="#contact">Contact</a><span id="me"></span><button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Couper le son">🔊</button></nav>
 </div></header>
 
 <section class="hero" id="top">
@@ -330,6 +353,19 @@ S.innerHTML=`<g transform="scale(4)">${o}</g><text x="896" y="414" text-anchor="
   <div class="pklist" id="pkList"><p class="note">Chargement de la liste…</p></div>
   <div style="text-align:center;margin-top:14px"><button type="button" class="btn" id="pkMore" hidden>Afficher plus de familles</button></div>
   <p class="note" style="margin-top:14px">« › » = évolution, « / » = forme régionale du Pokémon juste avant. Liste des Pokémon disponibles dans Cobblemon 1.8.4, regroupés par famille d'évolution avec leurs formes régionales (Alola, Galar, Hisui, Paldea), sans les légendaires ni les fabuleux.</p>
+</div></section>
+
+<section class="band alt" id="marche"><div class="wrap">
+  <h2 class="px">Marché aux Pokémon</h2>
+  <p class="lead" style="color:inherit">Des Pokémon déjà capturés par l'équipe, prêts à être échangés. Propose ton prix : on accepte ou on refuse, et tu suis ton offre ici.</p>
+  <div class="mkbar">
+    <label class="pksearch">Rechercher<input id="mkQ" type="search" placeholder="Ex. Zapétrel, Duralugon…" autocomplete="off"></label>
+    <label>Trier<select id="mkSort"><option value="iv">Meilleurs IV</option><option value="new">Nouveautés</option><option value="name">Nom</option><option value="lvl">Niveau</option></select></label>
+    <label>Ton pseudo Tropimon<input id="mkMc" maxlength="16" placeholder="Pseudo en jeu" autocomplete="off"></label>
+  </div>
+  <div id="mkAdmin"></div>
+  <div id="mkMine"></div>
+  <div class="mkgrid" id="mkGrid"><p class="note">Chargement du marché…</p></div>
 </div></section>
 
 <section class="band lot" id="loterie"><div class="wrap">
@@ -544,7 +580,7 @@ function renderAuth(){
     $("me").innerHTML=`<a class="me" href="#commande" title="Connecté avec Discord : @${esc(user.name)}"><span class="av"><img src="${esc(user.avatar)}" alt=""><span class="dot"></span></span><span class="nm">${esc(user.display)}</span></a>`;
     top.outerHTML=`<span class="btn hero-me" id="loginTop"><img src="${esc(user.avatar)}" alt="">Connecté : ${esc(user.display)} ✅</span>`;
     $("authBox").innerHTML=`<div class="who"><img src="${esc(user.avatar)}" alt=""><div><b>${esc(user.display)}</b><br><span class="note">@${esc(user.name)} · connecté via Discord</span></div><button type="button" class="btn x" id="logout">Déconnexion</button></div>`;
-    $("logout").onclick=()=>{user=null;store.del("tt_user");renderAuth();lotLoad();wLoad()};
+    $("logout").onclick=()=>{user=null;store.del("tt_user");renderAuth();lotLoad();wLoad();mkLoad()};
   }else{
     $("me").innerHTML=`<button type="button" class="me out" id="loginNav">Connexion</button>`;$("loginNav").onclick=login;
     if(top.tagName!=="BUTTON")top.outerHTML=`<button class="btn discord" type="button" id="loginTop">Connexion Discord</button>`;
@@ -854,7 +890,76 @@ async function lotLoad(){
 $("mc").value=store.get("tt_mc")||"";
 $("mc").addEventListener("input",()=>store.set("tt_mc",$("mc").value));
 renderCatalog();renderRecap();
-handleReturn().then(()=>{renderAuth();lotLoad();wLoad()});
+
+/* ===== Marché aux Pokémon ===== */
+let MK=null,mkBusy=false;
+const MKS=["PV","Atq","Déf","AtqS","DéfS","Vit"];
+function mkToast(t,err){let el=$("mkToast");if(!el){el=document.createElement("div");el.id="mkToast";el.className="mktoast";document.body.appendChild(el)}el.textContent=t;el.classList.toggle("err",!!err);el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)}
+async function mkCall(payload){const r=await fetch("/api/market",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});const d=await r.json().catch(()=>({error:"Réponse invalide du serveur."}));if(!r.ok)throw new Error(d.error||"Erreur");return d}
+const mkAvg=it=>Math.floor(it.iv.reduce((a,b)=>a+b,0)/6);
+const mkAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`};
+function mkCard(it){
+  const mine=(MK.mine||[]).find(o=>o.item===it.id),sold=it.status==="sold";
+  const g=it.g==="m"?' <span class="g m" title="Mâle">♂</span>':it.g==="f"?' <span class="g f" title="Femelle">♀</span>':"";
+  let act;
+  if(sold) act=mine&&mine.status==="accepted"?`<div class="mkst accepted">🎉 Ton offre de ${fmt(mine.price)} a été acceptée ! L'équipe te contacte pour l'échange.</div>`:`<div class="mkst soldx">Vendu${it.soldPrice?` ${fmt(it.soldPrice)}`:""}</div>`;
+  else if(!user) act=`<button type="button" class="btn" data-mklogin style="width:100%">Connecte-toi pour proposer un prix</button>`;
+  else if(mine&&mine.status==="pending") act=`<div class="mkst pending">Ton offre : ${fmt(mine.price)} · en attente <button type="button" class="linkbtn" data-mkedit="${it.id}">modifier</button> · <button type="button" class="linkbtn" data-mkdel="${it.id}">retirer</button></div>
+    <form class="mkact" data-mkf="${it.id}" hidden><input type="number" min="1" step="1" inputmode="numeric" value="${mine.price}" aria-label="Nouveau prix"><button class="btn">Modifier</button></form>`;
+  else act=`${mine&&mine.status==="refused"?`<div class="mkst refused">Ton offre de ${fmt(mine.price)} a été refusée. Tu peux en proposer une autre.</div>`:""}
+    <form class="mkact" data-mkf="${it.id}"><input type="number" min="1" step="1" inputmode="numeric" placeholder="Ton prix ($)" aria-label="Ton prix pour ${esc(it.name)}"><button class="btn">Proposer</button></form>`;
+  return `<article class="mkc${sold?" sold":""}" data-mk="${it.id}">
+    <div class="mktop"><img class="mkimg" src="${it.img}" alt="${esc(it.name)}" loading="lazy" width="96" height="96">
+      <div><div class="mkname">${esc(it.name)}${g}</div><div class="mkmeta">Nv. ${it.lvl} · ${esc(it.nature)}<br>${esc(it.ab)}${it.tc?'<span class="mktc" title="Talent caché">TC</span>':""}</div><span class="mkavg" title="Moyenne des IV">IV moy. ${mkAvg(it)}</span>${!sold&&it.offers?`<div class="mkcount">${it.offers} offre${it.offers>1?"s":""} en cours</div>`:""}</div></div>
+    <div class="mkiv">${it.iv.map((v,i)=>`<div class="${v===31?"p":""}">${MKS[i]}<b>${v}</b></div>`).join("")}</div>
+    <div class="mkmoves">${it.moves.map(esc).join(" · ")}</div>
+    ${act}</article>`;
+}
+function mkAdminHtml(){
+  if(!MK.isAdmin)return"";
+  const byItem=new Map(MK.items.map(it=>[it.id,it])),pend=MK.offers.filter(o=>o.status==="pending"),groups={};
+  pend.forEach(o=>(groups[o.item]=groups[o.item]||[]).push(o));
+  const soldItems=MK.items.filter(it=>it.status==="sold");
+  const rows=Object.entries(groups).sort((a,b)=>b[1][0].price-a[1][0].price).map(([id,l])=>{const it=byItem.get(id);if(!it)return"";
+    return l.map((o,k)=>`<tr class="${k===0?"best":""}">${k===0?`<td rowspan="${l.length}"><b>${esc(it.name)}</b> Nv. ${it.lvl}<br><span class="note">Moy. ${mkAvg(it)}</span></td>`:""}<td>${esc(o.display||o.name)}<br><span class="note">${esc(o.mc)} · ${mkAgo(o.at)}</span></td><td class="n">${fmt(o.price)}</td>
+      <td style="white-space:nowrap"><button type="button" class="btn" data-mkok="${id}|${o.uid}">Accepter</button> <button type="button" class="btn ghost" data-mkno="${id}|${o.uid}">Refuser</button></td></tr>`).join("")}).join("");
+  return `<div class="mkadm"><h3>Équipe : offres reçues (${pend.length})</h3>
+    ${pend.length?`<div style="overflow-x:auto"><table><thead><tr><th>Pokémon</th><th>Joueur</th><th style="text-align:right">Offre</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="note" style="margin:8px 0 0">Accepter une offre refuse automatiquement les autres sur ce Pokémon, prévient le joueur sur Discord et ajoute la vente aux « Dernières ventes ».</p>`:`<p class="note" style="margin:0">Aucune offre en attente pour le moment.</p>`}
+    ${soldItems.length?`<details style="margin-top:10px"><summary><b>Vendus (${soldItems.length})</b></summary><div style="overflow-x:auto"><table><tbody>${soldItems.map(it=>{const a=MK.offers.find(o=>o.item===it.id&&o.status==="accepted");return `<tr><td><b>${esc(it.name)}</b> Nv. ${it.lvl}</td><td>${a?`${esc(a.display||a.name)} · ${esc(a.mc)}`:""}</td><td class="n">${it.soldPrice?fmt(it.soldPrice):""}</td><td><button type="button" class="btn ghost" data-mkre="${it.id}">Remettre en vente</button></td></tr>`}).join("")}</tbody></table></div></details>`:""}</div>`;
+}
+function mkRender(){
+  const grid=$("mkGrid");if(!MK){grid.innerHTML=`<p class="note">Le marché est indisponible pour le moment.</p>`;return}
+  const q=fold($("mkQ").value.trim()),sort=$("mkSort").value;
+  let list=MK.items.filter(it=>!q||fold(it.name).includes(q));
+  const cmp={iv:(a,b)=>mkAvg(b)-mkAvg(a),new:(a,b)=>(b.added||"").localeCompare(a.added||"")||b.id.localeCompare(a.id),name:(a,b)=>a.name.localeCompare(b.name,"fr")||mkAvg(b)-mkAvg(a),lvl:(a,b)=>b.lvl-a.lvl}[sort];
+  list.sort((a,b)=>(a.status==="sold")-(b.status==="sold")||cmp(a,b));
+  $("mkAdmin").innerHTML=mkAdminHtml();
+  grid.innerHTML=list.length?list.map(mkCard).join(""):`<p class="note">Aucun Pokémon ne correspond à ta recherche.</p>`;
+}
+async function mkDo(payload,okMsg){if(mkBusy)return;mkBusy=true;document.body.style.cursor="progress";
+  try{MK=await mkCall(payload);if(okMsg){mkToast(okMsg);sfx("win")}mkRender()}catch(e){mkToast(e.message,true);sfx("err");if(/vendu|plus sur le marché/.test(e.message))mkLoad()}
+  finally{mkBusy=false;document.body.style.cursor=""}}
+async function mkLoad(){try{MK=await mkCall({action:"state"})}catch(e){if(!MK)MK=null}mkRender()}
+(function mkInit(){
+  const mc=$("mkMc");mc.value=store.get("tt_mc")||"";mc.addEventListener("input",()=>{store.set("tt_mc",mc.value);if($("mc"))$("mc").value=mc.value});
+  $("mkQ").addEventListener("input",mkRender);$("mkSort").addEventListener("change",mkRender);
+  const sec=$("marche");
+  sec.addEventListener("submit",e=>{const f=e.target.closest("[data-mkf]");if(!f)return;e.preventDefault();
+    const price=parseInt(f.querySelector("input").value,10);if(!(price>0)){mkToast("Indique un prix.",true);f.querySelector("input").focus();return}
+    const pseudo=mc.value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(pseudo)){mkToast("Indique ton pseudo Tropimon en haut du marché.",true);mc.focus();mc.scrollIntoView({behavior:"smooth",block:"center"});return}
+    mkDo({action:"offer",item:f.dataset.mkf,price,mc:pseudo},`Offre de ${fmt(price)} envoyée à l'équipe !`)});
+  sec.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if("mklogin" in d)return login();
+    if(d.mkedit){const f=sec.querySelector(`[data-mkf="${d.mkedit}"]`);f.hidden=false;const i=f.querySelector("input");i.focus();i.select();return}
+    if(d.mkdel)return mkDo({action:"withdraw",item:d.mkdel},"Offre retirée.");
+    if(d.mkok){const[item,uid]=d.mkok.split("|");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";setTimeout(()=>{if(b.isConnected){b.dataset.c="";b.textContent="Accepter"}},4000);return}return mkDo({action:"accept",item,uid},"Offre acceptée, le joueur est prévenu sur Discord.")}
+    if(d.mkno){const[item,uid]=d.mkno.split("|");return mkDo({action:"refuse",item,uid},"Offre refusée.")}
+    if(d.mkre){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";return}return mkDo({action:"relist",item:d.mkre},"Pokémon remis en vente.")}});
+  // Rafraîchit le marché toutes les 30 s quand il est visible
+  let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sec);
+  setInterval(()=>{const typing=sec.contains(document.activeElement)&&document.activeElement.tagName==="INPUT";if(vis&&!document.hidden&&!mkBusy&&!typing)mkLoad()},30000);
+})();
+handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad()});
 }
 </script>
 </body>

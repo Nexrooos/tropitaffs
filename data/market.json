@@ -1,0 +1,520 @@
+[
+{
+"id": "m01",
+"pid": "876",
+"name": "Wimessir",
+"lvl": 39,
+"g": "m",
+"nature": "Brave",
+"ab": "Attention",
+"tc": false,
+"iv": [
+31,
+31,
+22,
+31,
+31,
+31
+],
+"moves": [
+"Psyko",
+"Vœu Soin",
+"Après Vous",
+"Coup d'Main"
+],
+"img": "market/m01.png",
+"added": "2026-11-29"
+},
+{
+"id": "m02",
+"pid": "940",
+"name": "Zapétrel",
+"lvl": 21,
+"g": "m",
+"nature": "Rigide",
+"ab": "Absorbe-Volt",
+"tc": false,
+"iv": [
+31,
+31,
+31,
+29,
+26,
+31
+],
+"moves": [
+"Brouhaha",
+"Étincelle",
+"Picore",
+"Vive-Attaque"
+],
+"img": "market/m02.png",
+"added": "2026-11-29"
+},
+{
+"id": "m03",
+"pid": "561",
+"name": "Cryptéro",
+"lvl": 31,
+"g": "m",
+"nature": "Docile",
+"ab": "Peau Miracle",
+"tc": false,
+"iv": [
+31,
+26,
+31,
+26,
+27,
+30
+],
+"moves": [
+"Rafale Psy",
+"Force Cosmique",
+"Cyclone",
+"Tranch'Air"
+],
+"img": "market/m03.png",
+"added": "2026-11-29"
+},
+{
+"id": "m04",
+"pid": "1012",
+"name": "Poltchageist",
+"lvl": 19,
+"g": "",
+"nature": "Prudent",
+"ab": "Aux Petits Soins",
+"tc": false,
+"iv": [
+31,
+25,
+31,
+23,
+31,
+29
+],
+"moves": [
+"Tricherie",
+"Fontaine de Vie",
+"Vole-Vie",
+"Étonnement"
+],
+"img": "market/m04.png",
+"added": "2026-11-29"
+},
+{
+"id": "m05",
+"pid": "940",
+"name": "Zapétrel",
+"lvl": 16,
+"g": "f",
+"nature": "Rigide",
+"ab": "Absorbe-Volt",
+"tc": false,
+"iv": [
+29,
+20,
+30,
+29,
+30,
+31
+],
+"moves": [
+"Étincelle",
+"Picore",
+"Vive-Attaque",
+"Éclair"
+],
+"img": "market/m05.png",
+"added": "2026-11-29"
+},
+{
+"id": "m06",
+"pid": "442",
+"name": "Spiritomb",
+"lvl": 45,
+"g": "f",
+"nature": "Bizarre",
+"ab": "Pression",
+"tc": false,
+"iv": [
+31,
+16,
+31,
+28,
+31,
+31
+],
+"moves": [
+"Ball'Ombre",
+"Malédiction",
+"Coup Bas",
+"Souvenir"
+],
+"img": "market/m06.png",
+"added": "2026-11-29"
+},
+{
+"id": "m07",
+"pid": "940",
+"name": "Zapétrel",
+"lvl": 28,
+"g": "m",
+"nature": "Rigide",
+"ab": "Turbine Éolienne",
+"tc": false,
+"iv": [
+28,
+31,
+30,
+31,
+15,
+31
+],
+"moves": [
+"Double Volée",
+"Atterrissage",
+"Brouhaha",
+"Étincelle"
+],
+"img": "market/m07.png",
+"added": "2026-11-29"
+},
+{
+"id": "m08",
+"pid": "436",
+"name": "Archéomire",
+"lvl": 5,
+"g": "",
+"nature": "Sérieux",
+"ab": "Ignifugé",
+"tc": false,
+"iv": [
+31,
+31,
+31,
+20,
+21,
+29
+],
+"moves": [
+"Charge",
+"Onde Folie",
+"Choc Mental"
+],
+"img": "market/m08.png",
+"added": "2026-11-29"
+},
+{
+"id": "m09",
+"pid": "1012",
+"name": "Poltchageist",
+"lvl": 17,
+"g": "",
+"nature": "Gentil",
+"ab": "Aux Petits Soins",
+"tc": false,
+"iv": [
+31,
+27,
+31,
+12,
+31,
+29
+],
+"moves": [
+"Vole-Vie",
+"Fontaine de Vie",
+"Para-Spore",
+"Repli"
+],
+"img": "market/m09.png",
+"added": "2026-11-29"
+},
+{
+"id": "m10",
+"pid": "109",
+"name": "Smogo",
+"lvl": 30,
+"g": "m",
+"nature": "Solo",
+"ab": "Lévitation",
+"tc": false,
+"iv": [
+31,
+31,
+29,
+31,
+20,
+22
+],
+"moves": [
+"Destruction",
+"Buée Noire",
+"Détritus",
+"Assurance"
+],
+"img": "market/m10.png",
+"added": "2026-11-29"
+},
+{
+"id": "m11",
+"pid": "884",
+"name": "Duralugon",
+"lvl": 29,
+"g": "f",
+"nature": "Malin",
+"ab": "Heavy Metal",
+"tc": false,
+"iv": [
+21,
+26,
+31,
+28,
+23,
+31
+],
+"moves": [
+"Abattage",
+"Strido-Son",
+"Aiguisage",
+"Éclate-Roc"
+],
+"img": "market/m11.png",
+"added": "2026-11-29"
+},
+{
+"id": "m12",
+"pid": "110-galarian",
+"name": "Smogogo de Galar",
+"lvl": 39,
+"g": "f",
+"nature": "Malin",
+"ab": "Gaz Inhibiteur",
+"tc": false,
+"iv": [
+31,
+31,
+31,
+13,
+24,
+30
+],
+"moves": [
+"Toxik",
+"Bombe Beurk",
+"Destruction",
+"Vent Féerique"
+],
+"img": "market/m12.png",
+"added": "2026-11-29"
+},
+{
+"id": "m13",
+"pid": "884",
+"name": "Duralugon",
+"lvl": 35,
+"g": "m",
+"nature": "Bizarre",
+"ab": "Light Metal",
+"tc": false,
+"iv": [
+22,
+27,
+31,
+28,
+20,
+31
+],
+"moves": [
+"Draco-Queue",
+"Abattage",
+"Strido-Son",
+"Aiguisage"
+],
+"img": "market/m13.png",
+"added": "2026-11-29"
+},
+{
+"id": "m14",
+"pid": "278",
+"name": "Goélise",
+"lvl": 14,
+"g": "f",
+"nature": "Naïf",
+"ab": "Regard Vif",
+"tc": false,
+"iv": [
+31,
+21,
+27,
+31,
+23,
+25
+],
+"moves": [
+"Vive-Attaque",
+"Ultrason",
+"Pistolet à O",
+"Rugissement"
+],
+"img": "market/m14.png",
+"added": "2026-11-29"
+},
+{
+"id": "m15",
+"pid": "109",
+"name": "Smogo",
+"lvl": 16,
+"g": "f",
+"nature": "Foufou",
+"ab": "Lévitation",
+"tc": false,
+"iv": [
+31,
+28,
+28,
+23,
+31,
+17
+],
+"moves": [
+"Assurance",
+"Bain de Smog",
+"Brouillard",
+"Purédpois"
+],
+"img": "market/m15.png",
+"added": "2026-11-29"
+},
+{
+"id": "m16",
+"pid": "437",
+"name": "Archéodong",
+"lvl": 46,
+"g": "",
+"nature": "Solo",
+"ab": "Ignifugé",
+"tc": false,
+"iv": [
+31,
+10,
+30,
+24,
+31,
+31
+],
+"moves": [
+"Tacle Lourd",
+"Strido-Son",
+"Mur de Fer",
+"Extrasenseur"
+],
+"img": "market/m16.png",
+"added": "2026-11-29"
+},
+{
+"id": "m17",
+"pid": "216",
+"name": "Teddiursa",
+"lvl": 19,
+"g": "m",
+"nature": "Prudent",
+"ab": "Ramassage",
+"tc": false,
+"iv": [
+31,
+21,
+31,
+16,
+26,
+31
+],
+"moves": [
+"Représailles",
+"Doux Parfum",
+"Combo-Griffe",
+"Léchouille"
+],
+"img": "market/m17.png",
+"added": "2026-11-29"
+},
+{
+"id": "m18",
+"pid": "216",
+"name": "Teddiursa",
+"lvl": 22,
+"g": "f",
+"nature": "Discret",
+"ab": "Pied Véloce",
+"tc": false,
+"iv": [
+21,
+31,
+27,
+14,
+31,
+31
+],
+"moves": [
+"Tranche",
+"Doux Parfum",
+"Représailles",
+"Combo-Griffe"
+],
+"img": "market/m18.png",
+"added": "2026-11-29"
+},
+{
+"id": "m19",
+"pid": "767",
+"name": "Sovkipou",
+"lvl": 6,
+"g": "f",
+"nature": "Malin",
+"ab": "Escampette",
+"tc": false,
+"iv": [
+30,
+30,
+20,
+25,
+18,
+31
+],
+"moves": [
+"Survinsecte",
+"Boul'Armure",
+"Jet de Sable"
+],
+"img": "market/m19.png",
+"added": "2026-11-29"
+},
+{
+"id": "m20",
+"pid": "278",
+"name": "Goélise",
+"lvl": 25,
+"g": "m",
+"nature": "Rigide",
+"ab": "Regard Vif",
+"tc": false,
+"iv": [
+30,
+7,
+24,
+31,
+29,
+31
+],
+"moves": [
+"Vibraqua",
+"Cru-Ailes",
+"Ultrason",
+"Vive-Attaque"
+],
+"img": "market/m20.png",
+"added": "2026-11-29"
+}
+]
