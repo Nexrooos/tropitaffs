@@ -150,7 +150,7 @@ function quickPage(round, hist) {
 <h1>Loterie TropiTaffs : tirage n°${round.id}</h1><p>${by.length} joueur${by.length > 1 ? "s" : ""} · ${total} ticket${total > 1 ? "s" : ""} · cagnotte ${fmt(total * PRICE)} (gagnant : ${fmt(Math.floor(total * PRICE * (1 - SHARE)))}) · tirage ${escH(end)}</p>
 <div class="box">${by.length ? `<table><thead><tr><th>Joueur</th><th>Pseudo</th><th class="n">Tickets</th><th class="n">Chance</th></tr></thead><tbody>${rows}</tbody></table>` : "<p>Aucun ticket validé.</p>"}</div>
 ${pend.length ? `<h2>En attente de paiement (${pend.length})</h2><div class="box"><table><tbody>${pend.map((b) => `<tr><td>@${escH(b.name)}</td><td>${escH(b.mc)}</td><td class="n">${b.qty} ticket${b.qty > 1 ? "s" : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
-${last ? `<h2>Dernier tirage (n°${last.id})</h2><p>Gagnant : <b>${escH(last.winner ? (last.winner.mc || last.winner.name) : "—")}</b> · ${last.tickets} tickets · ${fmt(last.prize || 0)}</p>` : ""}
+${last ? `<h2>Dernier tirage (n°${last.id})</h2><p>Gagnant : <b>${escH(last.winner ? `@${last.winner.name} (${last.winner.mc})` : "aucun")}</b> · ${last.tickets} tickets · ${fmt(last.prize || 0)}</p>${(last.players || []).length ? `<div class="box"><table><thead><tr><th>Joueur</th><th>Pseudo</th><th class="n">Tickets</th></tr></thead><tbody>${Object.values(last.players.reduce((m, p) => { const k = p.name + "|" + p.mc; m[k] = m[k] || { ...p, qty: 0 }; m[k].qty += p.qty; return m; }, {})).sort((a, b) => b.qty - a.qty).map((p) => `<tr><td>@${escH(p.name)}</td><td>${escH(p.mc)}</td><td class="n">${p.qty}</td></tr>`).join("")}</tbody></table></div>` : ""}` : ""}
 </body></html>`;
 }
 
