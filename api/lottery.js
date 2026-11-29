@@ -137,6 +137,23 @@ function publicState(round, user, isAdmin, hist) {
   };
 }
 
+const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function quickPage(round, hist) {
+  const paid = ticketList(round), total = paid.reduce((s, b) => s + b.qty, 0);
+  const by = Object.values(paid.reduce((m, b) => { m[b.uid] = m[b.uid] || { name: b.name, mc: b.mc, qty: 0 }; m[b.uid].qty += b.qty; return m; }, {})).sort((a, b) => b.qty - a.qty);
+  const pend = round.buys.filter((b) => b.status === "pending");
+  const end = new Date(round.end).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const last = hist[0];
+  const rows = by.map((p) => `<tr><td>@${escH(p.name)}</td><td>${escH(p.mc)}</td><td class="n">${p.qty}</td><td class="n">${(p.qty / total * 100).toFixed(1).replace(".", ",")} %</td></tr>`).join("");
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Loterie : joueurs</title>
+<style>body{font:16px system-ui,sans-serif;margin:0;padding:18px;background:#0e1a2b;color:#f3ecdf}h1{font-size:20px;margin:0 0 4px}p{color:#a9b3c4;margin:4px 0 14px}table{width:100%;border-collapse:collapse;margin-bottom:18px}th,td{padding:8px;border-bottom:1px solid #26395a;text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}h2{font-size:16px;margin:18px 0 6px}.box{background:#16263d;border-radius:12px;padding:12px 14px}</style></head><body>
+<h1>Loterie TropiTaffs : tirage n°${round.id}</h1><p>${by.length} joueur${by.length > 1 ? "s" : ""} · ${total} ticket${total > 1 ? "s" : ""} · cagnotte ${fmt(total * PRICE)} (gagnant : ${fmt(Math.floor(total * PRICE * (1 - SHARE)))}) · tirage ${escH(end)}</p>
+<div class="box">${by.length ? `<table><thead><tr><th>Joueur</th><th>Pseudo</th><th class="n">Tickets</th><th class="n">Chance</th></tr></thead><tbody>${rows}</tbody></table>` : "<p>Aucun ticket validé.</p>"}</div>
+${pend.length ? `<h2>En attente de paiement (${pend.length})</h2><div class="box"><table><tbody>${pend.map((b) => `<tr><td>@${escH(b.name)}</td><td>${escH(b.mc)}</td><td class="n">${b.qty} ticket${b.qty > 1 ? "s" : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
+${last ? `<h2>Dernier tirage (n°${last.id})</h2><p>Gagnant : <b>${escH(last.winner ? (last.winner.mc || last.winner.name) : "—")}</b> · ${last.tickets} tickets · ${fmt(last.prize || 0)}</p>` : ""}
+</body></html>`;
+}
+
 module.exports = async (req, res) => {
   if (!RURL || !RTOK) return res.status(503).json({ error: "La loterie n'est pas encore branchée à sa base de données." });
   try {
@@ -153,10 +170,16 @@ module.exports = async (req, res) => {
     let round = await ensureRound();
     const hist = ((await redis(["LRANGE", "lot:hist", "0", "0"])) || []).map((x) => JSON.parse(x));
 
+    // Lien rapide de l'équipe : /api/lottery?k=<clé> affiche la liste des joueurs sans connexion Discord
+    const quickKey = sha("tt-lot-players:" + RTOK).slice(0, 20);
+    if (req.method === "GET" && req.query && req.query.k) {
+      if (String(req.query.k) !== quickKey) return res.status(403).send("Lien invalide.");
+      return res.status(200).setHeader("Content-Type", "text/html; charset=utf-8").send(quickPage(round, hist));
+    }
     if (req.method === "GET") return res.status(200).json(publicState(round, user, isAdmin, hist));
     if (req.method !== "POST") return res.status(405).json({ error: "Méthode non autorisée" });
     const action = str(body.action, 20);
-    if (action === "state") return res.status(200).json(publicState(round, user, isAdmin, hist));
+    if (action === "state") return res.status(200).json({ ...publicState(round, user, isAdmin, hist), quickKey: isAdmin ? quickKey : undefined });
     if (!user) return res.status(401).json({ error: "Connecte-toi avec Discord." });
     const { BANNED, BAN_MSG } = require("./_team.js");
     if (BANNED.includes(user.id)) return res.status(403).json({ error: BAN_MSG, banned: true });

@@ -865,7 +865,7 @@ function lotRender(msg){
         <code>Empreinte annoncée : ${esc(last.seedHash)}<br>Graine révélée : ${esc(last.seed)}<br>Liste : ${esc(last.listing||"(vide)")}<br>Résultat : ${esc(last.hash||"-")} → ticket n°${last.index??"-"}</code></details>`
     :`<b>Premier tirage en préparation.</b> Empreinte de la graine secrète de ce tirage : <code>${esc(R.seedHash)}</code>`}</div>
   ${L.isAdmin?`<div class="lbox adm"><h3>Équipe : achats à valider</h3>${L.pending.length?`<div style="overflow-x:auto"><table><thead><tr><th>Joueur</th><th>Pseudo</th><th>Tickets</th><th>Montant</th><th></th></tr></thead><tbody>${L.pending.map(p=>`<tr><td>@${esc(p.name)}</td><td>${esc(p.mc)}</td><td>${p.qty}</td><td>${fmt(p.qty*price)}</td><td><button type="button" data-lv="${p.id}" style="background:#c8f0d4">Payé</button> <button type="button" data-lr="${p.id}" style="background:#f8c8c4">Refuser</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="note" style="margin:0">Aucun achat en attente.</p>`}
-    <h3 style="margin-top:14px">Joueurs du tirage (${(L.paid||[]).length})</h3>${(L.paid||[]).length?`<div style="overflow-x:auto"><table><thead><tr><th>Joueur</th><th>Pseudo</th><th>Tickets</th><th>Chance</th></tr></thead><tbody>${L.paid.map(p=>`<tr><td>@${esc(p.name)}</td><td>${esc(p.mc)}</td><td>${p.qty}</td><td>${(p.qty/L.round.tickets*100).toFixed(1).replace(".",",")} %</td></tr>`).join("")}</tbody></table></div>`:`<p class="note" style="margin:0">Aucun ticket validé pour ce tirage.</p>`}</div>`:""}`;
+    <h3 style="margin-top:14px">Joueurs du tirage (${(L.paid||[]).length})</h3>${L.quickKey?`<p class="note" style="margin:0 0 8px">Lien rapide à mettre en favori (liste des joueurs sans connexion, ne le partage pas) : <button type="button" class="linkbtn" data-lcopy="${location.origin}/api/lottery?k=${L.quickKey}">copier le lien</button></p>`:""}${(L.paid||[]).length?`<div style="overflow-x:auto"><table><thead><tr><th>Joueur</th><th>Pseudo</th><th>Tickets</th><th>Chance</th></tr></thead><tbody>${L.paid.map(p=>`<tr><td>@${esc(p.name)}</td><td>${esc(p.mc)}</td><td>${p.qty}</td><td>${(p.qty/L.round.tickets*100).toFixed(1).replace(".",",")} %</td></tr>`).join("")}</tbody></table></div>`:`<p class="note" style="margin:0">Aucun ticket validé pour ce tirage.</p>`}</div>`:""}`;
   clearInterval(lotTimer);lotCountdown();lotTimer=setInterval(lotCountdown,1000);
   if(user){
     let q=1;const upd=()=>{$("lotQ").textContent=q;$("lotT").textContent=fmt(q*price)};
@@ -879,6 +879,7 @@ function lotRender(msg){
       catch(e){sfx("err");lotRender(["err",e.message])}
     };
   }else $("lotLogin").onclick=login;
+  $("lotApp").querySelectorAll("button[data-lcopy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.lcopy);b.textContent="lien copié !"}catch{prompt("Copie ce lien :",b.dataset.lcopy)}});
   $("lotApp").querySelectorAll("button[data-lv],button[data-lr]").forEach(b=>b.onclick=async()=>{
     try{LOT=await lotCall({action:b.dataset.lv?"validate":"refuse",id:b.dataset.lv||b.dataset.lr});sfx("add");lotRender()}catch(e){sfx("err");lotRender(["err",e.message])}
   });
