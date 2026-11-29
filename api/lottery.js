@@ -131,6 +131,7 @@ function publicState(round, user, isAdmin, hist) {
     config: { price: PRICE, share: SHARE, max: MAX_PER_USER, minPlayers: MIN_PLAYERS },
     round: { id: round.id, end: round.end, seedHash: round.seedHash, tickets, pot, prize: Math.floor(pot * (1 - SHARE)), players: new Set(paid.map((b) => b.uid)).size, postponed: round.postponed || 0 },
     mine, isAdmin,
+    paid: isAdmin ? Object.values(paid.reduce((m, b) => { const k = b.uid; m[k] = m[k] || { name: b.name, mc: b.mc, qty: 0 }; m[k].qty += b.qty; return m; }, {})).sort((a, b) => b.qty - a.qty) : undefined,
     pending: isAdmin ? round.buys.filter((b) => b.status === "pending").map((b) => ({ id: b.id, name: b.name, mc: b.mc, qty: b.qty, at: b.at })) : undefined,
     last: hist[0] || null,
   };
