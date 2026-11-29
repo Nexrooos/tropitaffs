@@ -516,5 +516,83 @@
 ],
 "img": "market/m20.png",
 "added": "2026-11-29"
+},
+{
+"id": "m21",
+"pid": "590",
+"name": "Trompignon",
+"lvl": 29,
+"g": "f",
+"nature": "Pudique",
+"ab": "Régé-Force",
+"tc": true,
+"iv": [
+31,
+22,
+26,
+29,
+31,
+15
+],
+"moves": [
+"Giga-Sangsue",
+"Doux Parfum",
+"Feinte",
+"Synthèse"
+],
+"img": "market/m21.png",
+"added": "2026-11-29"
+},
+{
+"id": "m22",
+"pid": "114",
+"name": "Saquedeneu",
+"lvl": 35,
+"g": "m",
+"nature": "Pressé",
+"ab": "Régé-Force",
+"tc": true,
+"iv": [
+20,
+31,
+30,
+18,
+23,
+29
+],
+"moves": [
+"Giga-Sangsue",
+"Sabotage",
+"Pouvoir Antique",
+"Poudre Toxik"
+],
+"img": "market/m22.png",
+"added": "2026-11-29"
+},
+{
+"id": "m23",
+"pid": "114",
+"name": "Saquedeneu",
+"lvl": 30,
+"g": "m",
+"nature": "Sérieux",
+"ab": "Régé-Force",
+"tc": true,
+"iv": [
+25,
+19,
+29,
+22,
+20,
+31
+],
+"moves": [
+"Sabotage",
+"Pouvoir Antique",
+"Poudre Toxik",
+"Fouet Lianes"
+],
+"img": "market/m23.png",
+"added": "2026-11-29"
 }
 ]
