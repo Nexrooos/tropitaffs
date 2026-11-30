@@ -88,7 +88,7 @@ module.exports = async (req, res) => {
   try {
     // ---------- Joueur : mes demandes, annuler ----------
     if (action === "mine") {
-      const mine = (await loadAll()).filter((w) => w.uid === user.id).sort((a, b) => b.at - a.at).map(forPlayer);
+      const mine = (await loadAll()).filter((w) => w.uid === user.id && !w.direct && !w.market).sort((a, b) => b.at - a.at).map(forPlayer);
       return res.status(200).json({ mine });
     }
     if (action === "cancel") {
@@ -115,7 +115,7 @@ module.exports = async (req, res) => {
       if (!(p >= 1 && p <= 100000000)) return res.status(400).json({ error: "Prix de vente invalide." });
       const ab = str(body.ability, 40), isTc = !!(mon.tc && ab === mon.tc);
       const now = Date.now(), seller = user.global_name || user.username;
-      const w = { id: crypto.randomBytes(4).toString("hex"), at: now, uid: user.id, name: user.username, mc: str(body.mc, 16) || "Vente directe",
+      const w = { id: crypto.randomBytes(4).toString("hex"), at: now, uid: "direct", name: user.username, mc: str(body.mc, 16) || "Vente directe",
         n: mon.n, pid: mon.id, pokemon: mon.fr, shiny: body.shiny === true, iv, talent: ab ? (isTc ? `${ab} (talent caché)` : ab) : "Peu importe", tc: isTc,
         price: p, difficulty: difficulty(mon.id, iv, isTc, false), rarity: rLabel(mon.r), notes: "Vente directe", status: "sold",
         soldPrice: p, soldAt: now, seller, hunter: seller, hunterId: user.id, direct: true };
