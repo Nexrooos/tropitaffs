@@ -854,7 +854,7 @@ function lotRender(msg){
     <label>Pseudo Tropimon *<input id="lotMc" maxlength="16" value="${esc($("mc").value||"")}" placeholder="Ex. Steve_42"></label>
     <div class="row"><div class="qty" style="margin:0"><button type="button" id="lotM" aria-label="Un ticket de moins">−</button><output id="lotQ">1</output><button type="button" id="lotP" aria-label="Un ticket de plus">+</button></div>
       <span class="tot" id="lotT">${fmt(price)}</span></div>
-    <p class="note" style="margin:0">Max ${L.config.max} tickets par personne et par tirage${owned?` (il t'en reste ${left})`:""}. Après l'achat, paie le montant en jeu à un membre de l'équipe (voir Contact) : tes tickets comptent dès qu'on a validé le paiement.</p>
+    <p class="note" style="margin:0">Max ${L.config.max} tickets par personne et par tirage${owned?` (il t'en reste ${left})`:""}. Après l'achat, <b>paie le montant en jeu à Nexro</b> (pseudo Nexro_) : pour la loterie, tout passe par lui. Tes tickets comptent dès que le paiement est validé.</p>
     <button class="btn red" type="button" id="lotBuy" ${left?"":"disabled"}>Acheter</button>`
     :`<p style="margin:0">Connecte-toi avec Discord pour acheter des tickets.</p><button class="btn discord" type="button" id="lotLogin">Connexion Discord</button>`}
     <div class="msg ${msg?"show "+msg[0]:""}" id="lotMsg" role="status">${msg?esc(msg[1]):""}</div>
@@ -875,7 +875,7 @@ function lotRender(msg){
       const mc=$("lotMc").value.trim();
       if(!/^[A-Za-z0-9_]{3,16}$/.test(mc)){sfx("err");return lotRender(["err","Pseudo Tropimon invalide (3 à 16 caractères : lettres, chiffres, _)."])}
       $("lotBuy").disabled=true;
-      try{LOT=await lotCall({action:"buy",qty:q,mc});sfx("win");lotRender(["ok",`${q} ticket${q>1?"s":""} réservé${q>1?"s":""} ! Paie ${fmt(q*price)} en jeu à un membre de l'équipe pour les valider.`])}
+      try{LOT=await lotCall({action:"buy",qty:q,mc});sfx("win");lotRender(["ok",`${q} ticket${q>1?"s":""} réservé${q>1?"s":""} ! Paie ${fmt(q*price)} en jeu à Nexro (Nexro_) pour les valider.`])}
       catch(e){sfx("err");lotRender(["err",e.message])}
     };
   }else $("lotLogin").onclick=login;
