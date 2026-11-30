@@ -101,7 +101,7 @@ module.exports = async (req, res) => {
       await save(w);
       if (hook) await notify(hook, { ...(wasHunted ? { content: `<@${wasHunted}>`, allowed_mentions: { parse: [], users: [wasHunted] } } : { allowed_mentions: { parse: [] } }),
         embeds: [{ title: "❌ Demande annulée par le joueur", color: 0x7a7f8c, description: `${w.mc} a annulé sa demande : **${label(w)}** (${fmt(w.price)}).${wasHunted ? " Tu peux arrêter la chasse." : ""}` }] });
-      return res.status(200).json({ mine: all.filter((x) => x.uid === user.id).sort((a, b) => b.at - a.at).map(forPlayer) });
+      return res.status(200).json({ mine: all.filter((x) => x.uid === user.id && !x.direct && !x.market).sort((a, b) => b.at - a.at).map(forPlayer) });
     }
 
     // ---------- Équipe : vente directe (sans demande, sans message Discord) ----------
