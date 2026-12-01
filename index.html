@@ -912,7 +912,7 @@ function mkCard(it){
     <form class="mkact" data-mkf="${it.id}"><input type="number" min="1" step="1" inputmode="numeric" placeholder="Ton prix ($)" aria-label="Ton prix pour ${esc(it.name)}"><button class="btn">Proposer</button></form>`;
   return `<article class="mkc${sold?" sold":""}" data-mk="${it.id}">
     <div class="mktop"><img class="mkimg" src="${it.img}" alt="${esc(it.name)}" loading="lazy" width="96" height="96">
-      <div><div class="mkname">${esc(it.name)}${g}</div><div class="mkmeta">Nv. ${it.lvl} · ${esc(it.nature)}<br>${esc(it.ab)}${it.tc?'<span class="mktc" title="Talent caché">TC</span>':""}</div><span class="mkavg" title="Moyenne des IV">IV moy. ${mkAvg(it)}</span>${!sold&&it.offers?`<div class="mkcount">${it.offers} offre${it.offers>1?"s":""} en cours</div>`:""}</div></div>
+      <div><div class="mkname">${esc(it.name)}${g}</div><div class="mkmeta">${it.lvl?`Nv. ${it.lvl} · `:""}${esc(it.nature)}<br>${esc(it.ab)}${it.tc?'<span class="mktc" title="Talent caché">TC</span>':""}</div><span class="mkavg" title="Moyenne des IV">IV moy. ${mkAvg(it)}</span>${!sold&&it.offers?`<div class="mkcount">${it.offers} offre${it.offers>1?"s":""} en cours</div>`:""}</div></div>
     <div class="mkiv">${it.iv.map((v,i)=>`<div class="${v===31?"p":""}">${MKS[i]}<b>${v}</b></div>`).join("")}</div>
     <div class="mkmoves">${it.moves.map(esc).join(" · ")}</div>
     ${act}</article>`;
@@ -923,17 +923,17 @@ function mkAdminHtml(){
   pend.forEach(o=>(groups[o.item]=groups[o.item]||[]).push(o));
   const soldItems=MK.items.filter(it=>it.status==="sold");
   const rows=Object.entries(groups).sort((a,b)=>b[1][0].price-a[1][0].price).map(([id,l])=>{const it=byItem.get(id);if(!it)return"";
-    return l.map((o,k)=>`<tr class="${k===0?"best":""}">${k===0?`<td rowspan="${l.length}"><b>${esc(it.name)}</b> Nv. ${it.lvl}<br><span class="note">Moy. ${mkAvg(it)}</span></td>`:""}<td>${esc(o.display||o.name)}<br><span class="note">${esc(o.mc)} · ${mkAgo(o.at)}</span></td><td class="n">${fmt(o.price)}</td>
+    return l.map((o,k)=>`<tr class="${k===0?"best":""}">${k===0?`<td rowspan="${l.length}"><b>${esc(it.name)}</b>${it.lvl?` Nv. ${it.lvl}`:""}<br><span class="note">Moy. ${mkAvg(it)}</span></td>`:""}<td>${esc(o.display||o.name)}<br><span class="note">${esc(o.mc)} · ${mkAgo(o.at)}</span></td><td class="n">${fmt(o.price)}</td>
       <td style="white-space:nowrap"><button type="button" class="btn" data-mkok="${id}|${o.uid}">Accepter</button> <button type="button" class="btn ghost" data-mkno="${id}|${o.uid}">Refuser</button></td></tr>`).join("")}).join("");
   return `<div class="mkadm"><h3>Équipe : offres reçues (${pend.length})</h3>
     ${pend.length?`<div style="overflow-x:auto"><table><thead><tr><th>Pokémon</th><th>Joueur</th><th style="text-align:right">Offre</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="note" style="margin:8px 0 0">Accepter une offre refuse automatiquement les autres sur ce Pokémon, prévient le joueur sur Discord et ajoute la vente aux « Dernières ventes ».</p>`:`<p class="note" style="margin:0">Aucune offre en attente pour le moment.</p>`}
-    ${soldItems.length?`<details style="margin-top:10px"><summary><b>Vendus (${soldItems.length})</b></summary><div style="overflow-x:auto"><table><tbody>${soldItems.map(it=>{const a=MK.offers.find(o=>o.item===it.id&&o.status==="accepted");return `<tr><td><b>${esc(it.name)}</b> Nv. ${it.lvl}</td><td>${a?`${esc(a.display||a.name)} · ${esc(a.mc)}`:""}</td><td class="n">${it.soldPrice?fmt(it.soldPrice):""}</td><td><button type="button" class="btn ghost" data-mkre="${it.id}">Remettre en vente</button></td></tr>`}).join("")}</tbody></table></div></details>`:""}</div>`;
+    ${soldItems.length?`<details style="margin-top:10px"><summary><b>Vendus (${soldItems.length})</b></summary><div style="overflow-x:auto"><table><tbody>${soldItems.map(it=>{const a=MK.offers.find(o=>o.item===it.id&&o.status==="accepted");return `<tr><td><b>${esc(it.name)}</b>${it.lvl?` Nv. ${it.lvl}`:""}</td><td>${a?`${esc(a.display||a.name)} · ${esc(a.mc)}`:""}</td><td class="n">${it.soldPrice?fmt(it.soldPrice):""}</td><td><button type="button" class="btn ghost" data-mkre="${it.id}">Remettre en vente</button></td></tr>`}).join("")}</tbody></table></div></details>`:""}</div>`;
 }
 function mkRender(){
   const grid=$("mkGrid");if(!MK){grid.innerHTML=`<p class="note">Le marché est indisponible pour le moment.</p>`;return}
   const q=fold($("mkQ").value.trim()),sort=$("mkSort").value;
   let list=MK.items.filter(it=>!q||fold(it.name).includes(q));
-  const cmp={iv:(a,b)=>mkAvg(b)-mkAvg(a),new:(a,b)=>(b.added||"").localeCompare(a.added||"")||b.id.localeCompare(a.id),name:(a,b)=>a.name.localeCompare(b.name,"fr")||mkAvg(b)-mkAvg(a),lvl:(a,b)=>b.lvl-a.lvl}[sort];
+  const cmp={iv:(a,b)=>mkAvg(b)-mkAvg(a),new:(a,b)=>(b.added||"").localeCompare(a.added||"")||b.id.localeCompare(a.id),name:(a,b)=>a.name.localeCompare(b.name,"fr")||mkAvg(b)-mkAvg(a),lvl:(a,b)=>(b.lvl||0)-(a.lvl||0)}[sort];
   list.sort((a,b)=>(a.status==="sold")-(b.status==="sold")||cmp(a,b));
   $("mkAdmin").innerHTML=mkAdminHtml();
   grid.innerHTML=list.length?list.map(mkCard).join(""):`<p class="note">Aucun Pokémon ne correspond à ta recherche.</p>`;

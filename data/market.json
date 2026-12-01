@@ -594,5 +594,109 @@
 ],
 "img": "market/m23.png",
 "added": "2026-11-29"
+},
+{
+"id": "m24",
+"pid": "1013",
+"name": "Théffroyable",
+"lvl": null,
+"g": "",
+"nature": "Solo",
+"ab": "Aux Petits Soins",
+"tc": false,
+"iv": [
+31,
+7,
+20,
+31,
+31,
+31
+],
+"moves": [
+"Châtiment",
+"Foudre Fureur",
+"Méga-Sangsue",
+"Tricherie"
+],
+"img": "market/m24.png",
+"added": "2026-12-01"
+},
+{
+"id": "m25",
+"pid": "293",
+"name": "Chuchmur",
+"lvl": 23,
+"g": "m",
+"nature": "Mauvais",
+"ab": "Anti-Bruit",
+"tc": false,
+"iv": [
+31,
+31,
+31,
+22,
+21,
+31
+],
+"moves": [
+"Écrasement",
+"Repos",
+"Blabla Dodo",
+"Grondement"
+],
+"img": "market/m25.png",
+"added": "2026-12-01"
+},
+{
+"id": "m26",
+"pid": "280",
+"name": "Tarsal",
+"lvl": 8,
+"g": "f",
+"nature": "Malin",
+"ab": "Télépathe",
+"tc": true,
+"iv": [
+31,
+15,
+31,
+31,
+31,
+23
+],
+"moves": [
+"Choc Mental",
+"Reflet",
+"Air Veinard",
+"Rugissement"
+],
+"img": "market/m26.png",
+"added": "2026-12-01"
+},
+{
+"id": "m27",
+"pid": "324",
+"name": "Chartor",
+"lvl": null,
+"g": "",
+"nature": "Foufou",
+"ab": "Sécheresse",
+"tc": false,
+"iv": [
+27,
+21,
+10,
+31,
+31,
+19
+],
+"moves": [
+"Plaquage",
+"Mur de Fer",
+"Ébullilave",
+"Abri"
+],
+"img": "market/m27.png",
+"added": "2026-12-01"
 }
 ]

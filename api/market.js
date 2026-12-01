@@ -9,7 +9,7 @@ const BY_ID = new Map(ITEMS.map((x) => [x.id, x]));
 const MAX_OPEN = 10; // offres en attente maximum par joueur
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " $";
-const label = (it) => `${it.name} Nv. ${it.lvl}`;
+const label = (it) => (it.lvl ? `${it.name} Nv. ${it.lvl}` : it.name);
 
 async function notify(hook, payload) {
   if (!hook) return false;
