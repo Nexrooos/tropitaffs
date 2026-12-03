@@ -20,6 +20,39 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+/* ===== Catalogue (cartes boutique) ===== */
+#services .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;margin:0 0 18px;background:var(--card);border:2px solid var(--line);border-radius:16px}
+#services .tabs button{min-height:44px;padding:0 18px;border-radius:11px;border:0;background:transparent;color:var(--mute);font:800 15px Nunito,sans-serif;cursor:pointer}
+#services .tabs button:hover{color:var(--ink)}
+#services .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.sc{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.sc.on{border-color:#f2b134;box-shadow:0 0 0 2px #f2b134 inset}
+.sc.wide{grid-column:span 2}
+.sc-img{height:128px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 7%,var(--card));border-bottom:2px solid var(--line)}
+.sc-img img{max-width:92px;max-height:92px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(0,0,0,.28))}
+.sc-img .pix{image-rendering:pixelated}
+.sc-plat{font:900 30px "Press Start 2P",monospace;color:var(--sea);letter-spacing:-2px}
+.sc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.sc-badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#0e1a2b;background:#4fb3dc;border-radius:6px;padding:3px 8px}
+.sc-badge.gold{background:#f2b134}
+.sc h3{margin:0;font-size:18px;line-height:1.2}.sc small{color:var(--mute);font-size:13px;line-height:1.4}
+.sc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin-top:8px}.sc-price b{white-space:nowrap;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}.sc-price span{color:var(--mute);font-size:14px}
+.sc-act{margin-top:auto;padding-top:14px}
+.sc-add{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:color-mix(in srgb,var(--sea) 14%,var(--card));color:var(--ink);font:900 15px Nunito,sans-serif;cursor:pointer}
+.sc-add:hover{border-color:var(--sea)}
+.sc-step{display:flex;align-items:center;justify-content:space-between;min-height:46px;border-radius:12px;background:#f2b134;color:#1b1f2a}
+.sc-step button{width:46px;height:46px;border:0;background:transparent;color:#1b1f2a;font:900 22px Nunito;cursor:pointer;border-radius:12px}
+.sc-step button:hover{background:rgba(0,0,0,.08)}.sc-step output{font-weight:900;font-size:16px;white-space:nowrap}
+.sc select{margin-top:8px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Nunito}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tiers button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 13px Nunito;cursor:pointer;line-height:1.25}
+.tiers button b{display:block;font-size:16px}.tiers button[aria-pressed=true]{border-color:#f2b134;background:color-mix(in srgb,#f2b134 16%,transparent)}
+.cartbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);width:min(760px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 10px 10px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:40;transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+.cartbar.on{transform:translate(-50%,0)}.cartbar span{font-weight:800;opacity:.75}.cartbar b{font-size:22px;font-weight:900;margin-left:10px;font-variant-numeric:tabular-nums}
+.cartbar a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
+@media (max-width:560px){.shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sc-img{height:92px}.sc-img img{max-width:62px;max-height:62px}.sc-b{padding:10px 12px 12px}.sc h3{font-size:15px}.sc small{font-size:12px}.sc-price b{font-size:19px}.sc-price span{font-size:12px}.sc-step output{font-size:13px}.sc-step button{width:38px}.sc-badge{font-size:10px;top:6px;left:6px}.sc-plat{font-size:22px}#services .tabs button{padding:0 12px;font-size:14px}}
+
 /* ===== Animations (désactivées si l'appareil demande moins d'animations) ===== */
 #scrollbar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f2b134,#ffd86b);z-index:60;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
@@ -338,6 +371,7 @@ S.innerHTML=`<g transform="scale(4)">${o}</g><text x="896" y="414" text-anchor="
 }
 </script>
 
+<div class="cartbar" id="cartbar" aria-live="polite"><div><span id="cbCount"></span><b id="cbTotal"></b></div><a href="#commande">Voir ma commande <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <section class="band" id="services"><div class="wrap">
   <h2 class="px">Nos services</h2>
   <p class="lead">Ajoute ce dont tu as besoin, le total se calcule tout seul. Prix des plats : sans matériaux ou avec matériaux classiques fournis par nos soins.</p>
@@ -347,7 +381,7 @@ S.innerHTML=`<g transform="scale(4)">${o}</g><text x="896" y="414" text-anchor="
     <button type="button" data-cat="platmat" aria-pressed="false">Plats avec matériaux</button>
     <button type="button" data-cat="custom" aria-pressed="false">Commande personnalisée</button>
   </div>
-  <div class="grid" id="catalog"></div>
+  <div class="shop" id="catalog"></div>
 </div></section>
 
 <section class="band alt" id="commande"><div class="wrap order">
@@ -531,40 +565,54 @@ function renderCustom(){
     const m=$("cmsg");sfx("add");m.className="msg show ok";m.textContent="Demande ajoutée. Complète ton pseudo Tropimon plus bas et envoie la commande.";
   });
 }
+const SHOP={sable:["Sable","",""],verre:["Verre","",""],mousse:["Mousse","",""],trap:["Trappes en bambou","",""],planches:["Planches de bambou","Petit prix",""],stone:["Stone","",""],fer:["Blocs de fer","Premium","gold"],bisball:["Bis Ball","Limité","gold"]};
+const stepper=(id,label,qty,plat)=>qty?`<div class="sc-step"><button type="button" data-d="-1" data-id="${id}" aria-label="Retirer ${esc(label)}">−</button><output>${plat?`${qty} plat${qty>1?"s":""}`:`${qty} shulker${qty>1?"s":""}`}</output><button type="button" data-d="1" data-id="${id}" aria-label="Ajouter ${esc(label)}">+</button></div>`:`<button type="button" class="sc-add" data-d="1" data-id="${id}">Ajouter</button>`;
+function shopCard(i){
+  const q=cart[i.id]||0,m=SHOP[i.id],plat=i.cat!=="farm",n=plat?i.name.replace("Plat ",""):"";
+  const title=m?m[0]:i.name,badge=m&&m[1]?`<span class="sc-badge ${m[2]}">${m[1]}</span>`:"";
+  const sub=plat?i.unit:(i.unit||"Shulker pleine · 27 stacks");
+  return `<div class="sc${q?" on":""}">${badge}<div class="sc-img" aria-hidden="true">${plat?`<span class="sc-plat">${n}</span>`:`<img src="img/${i.id}.png" alt="" loading="lazy">`}</div>
+    <div class="sc-b"><h3>${esc(plat?i.name:title)}</h3><small>${esc(sub)}</small><div class="sc-price"><b>${fmt(i.price)}</b><span>${plat?"":"/ shulker"}</span></div>
+    <div class="sc-act">${stepper(i.id,i.name,q,plat)}</div></div></div>`;
+}
 function renderCatalog(){
   if(cat==="custom")return renderCustom();
   const INFO={
     plat:`<b>Sans matériaux :</b> c'est toi qui fournis les matériaux, on s'occupe uniquement de construire le plat.`,
     platmat:`<b>Avec matériaux :</b> on fournit nous-mêmes les matériaux de base et on construit tout. Pour une plateforme avec des dalles ou des blocs spécifiques, passe par la <button type="button" class="linkbtn" data-goto="custom">commande personnalisée</button>.`
   };
-  $("catalog").innerHTML=(INFO[cat]?`<p class="info">${INFO[cat]}</p>`:"")+ITEMS.filter(i=>i.cat===cat).map(i=>`
-    <div class="card"><h3>${i.name}</h3>${i.unit?`<small>${i.unit}</small>`:""}<div class="price">${fmt(i.price)}</div>
-    <div class="qty"><button type="button" data-d="-1" data-id="${i.id}" aria-label="Retirer ${i.name}">−</button>
-    <output>${cart[i.id]||0}</output><button type="button" data-d="1" data-id="${i.id}" aria-label="Ajouter ${i.name}">+</button></div></div>`).join("")+(cat==="farm"?berryCard()+ballCard():"");
+  $("catalog").innerHTML=(INFO[cat]?`<p class="info">${INFO[cat]}</p>`:"")+ITEMS.filter(i=>i.cat===cat).map(shopCard).join("")+(cat==="farm"?berryCard()+ballCard():"");
   const sel=$("berrySel");if(sel)sel.onchange=()=>{berrySel=sel.value;renderCatalog();sfx("click")};
   const bs=$("ballSel");if(bs)bs.onchange=()=>{ballSel=bs.value;renderCatalog();sfx("click")};
+  $("catalog").querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>{const l=ITEMS.filter(i=>i.cat==="ball"&&i.metal===b.dataset.tier);ballSel=(l.find(i=>cart[i.id])||l[0]).id;renderCatalog();sfx("click")});
 }
+
 function ballCard(){
   const list=ITEMS.filter(i=>i.cat==="ball");if(!ballSel)ballSel=list[0].id;
-  const cur=list.find(i=>i.id===ballSel),inCart=list.filter(i=>cart[i.id]>0).length;
+  const cur=list.find(i=>i.id===ballSel),tier=cur.metal,inCart=list.filter(i=>cart[i.id]>0),n=ballCount();
   const opt=i=>`<option value="${i.id}" ${i.id===ballSel?"selected":""}>${esc(i.name.replace("Shulker de ",""))}${cart[i.id]?` (${cart[i.id]})`:""}</option>`;
-  return `<div class="card berry"><h3>Shulker de Poké Balls</h3><small>${list.length} Balls au choix : 600 $ (cuivre), 800 $ (fer), 1 000 $ (or). Maximum ${BALL_MAX} shulkers de Balls par personne${inCart?` · ${inCart} type${inCart>1?"s":""} dans ta commande`:""}</small>
-    <select id="ballSel" aria-label="Choisir la Ball"><optgroup label="Cuivre : 600 $ le shulker">${list.filter(i=>i.metal==="cuivre").map(opt).join("")}</optgroup><optgroup label="Fer : 800 $ le shulker">${list.filter(i=>i.metal==="fer").map(opt).join("")}</optgroup><optgroup label="Or : 1 000 $ le shulker">${list.filter(i=>i.metal==="or").map(opt).join("")}</optgroup></select>
-    <div class="price">${fmt(cur.price)}</div>
-    <div class="qty"><button type="button" data-d="-1" data-id="${cur.id}" aria-label="Retirer ${esc(cur.name)}">−</button><output>${cart[cur.id]||0}</output><button type="button" data-d="1" data-id="${cur.id}" aria-label="Ajouter ${esc(cur.name)}">+</button></div></div>`;
+  const T=[["cuivre","Cuivre",600],["fer","Fer",800],["or","Or",1000]];
+  return `<div class="sc wide${inCart.length?" on":""}"><span class="sc-badge">Dès 600 $</span><div class="sc-img" aria-hidden="true"><img src="img/balls.png" alt="" loading="lazy"></div>
+    <div class="sc-b"><h3>Poké Balls</h3><small>${list.length} Balls au choix · max ${BALL_MAX} shulkers par personne${n?` · ${n} dans ta commande`:""}</small>
+    <div class="tiers" role="group" aria-label="Matériau">${T.map(([k,l,p])=>`<button type="button" data-tier="${k}" aria-pressed="${k===tier}">${l}<b>${fmt(p)}</b></button>`).join("")}</div>
+    <select id="ballSel" aria-label="Choisir la Ball">${list.filter(i=>i.metal===tier).map(opt).join("")}</select>
+    <div class="sc-price"><b>${fmt(cur.price)}</b><span>/ shulker</span></div>
+    <div class="sc-act">${stepper(cur.id,cur.name,cart[cur.id]||0)}</div></div></div>`;
 }
 function berryCard(){
   const list=ITEMS.filter(i=>i.cat==="berry");if(!berrySel)berrySel=list[0].id;
   const cur=list.find(i=>i.id===berrySel),inCart=list.filter(i=>cart[i.id]>0).length;
-  return `<div class="card berry"><h3>Shulker de baies</h3><small>${list.length} baies au choix${inCart?` · ${inCart} type${inCart>1?"s":""} dans ta commande`:""}</small>
+  return `<div class="sc wide${inCart?" on":""}"><div class="sc-img" aria-hidden="true"><img class="pix" src="img/baies.png" alt="" loading="lazy"></div>
+    <div class="sc-b"><h3>Baies</h3><small>${list.length} baies au choix${inCart?` · ${inCart} type${inCart>1?"s":""} dans ta commande`:""}</small>
     <select id="berrySel" aria-label="Choisir la baie">${list.map(i=>`<option value="${i.id}" ${i.id===berrySel?"selected":""}>${esc(i.name.replace("Shulker de ",""))}${cart[i.id]?` (${cart[i.id]})`:""}</option>`).join("")}</select>
-    <div class="price">${fmt(BERRY_PRICE)}</div>
-    <div class="qty"><button type="button" data-d="-1" data-id="${cur.id}" aria-label="Retirer ${esc(cur.name)}">−</button><output>${cart[cur.id]||0}</output><button type="button" data-d="1" data-id="${cur.id}" aria-label="Ajouter ${esc(cur.name)}">+</button></div></div>`;
+    <div class="sc-price"><b>${fmt(BERRY_PRICE)}</b><span>/ shulker</span></div>
+    <div class="sc-act">${stepper(cur.id,cur.name,cart[cur.id]||0)}</div></div></div>`;
 }
 function renderRecap(){
   const lines=ITEMS.filter(i=>cart[i.id]>0);
   $("recap").innerHTML=lines.length||customs.length?lines.map(i=>`<li><span>${cart[i.id]} × ${i.name}${LABEL[i.cat]}</span><b>${fmt(cart[i.id]*i.price)}</b></li>`).join("")+customs.map(c=>`<li><span>Perso : ${esc(c.kind)}${c.qty?" ("+esc(c.qty)+")":""}</span><b>Sur devis</b></li>`).join(""):`<li class="empty">Rien pour l'instant. Ajoute des articles ou décris une commande personnalisée.</li>`;
   $("total").textContent=fmt(lines.reduce((s,i)=>s+cart[i.id]*i.price,0));
+  const nb=lines.reduce((s,i)=>s+cart[i.id],0);$("cbCount").textContent=nb+" article"+(nb>1?"s":"");$("cbTotal").textContent=fmt(lines.reduce((s,i)=>s+cart[i.id]*i.price,0));cartBar();
 }
 $("catalog").addEventListener("click",e=>{
   const go=e.target.closest("button[data-goto]");
@@ -1023,6 +1071,11 @@ async function mkLoad(){try{MK=await mkCall({action:"state"})}catch(e){if(!MK)MK
       else if(performance.now()-lastAct<900)kids.slice(0,16).forEach((k,i)=>{if(k.classList.contains("rv")||k.classList.contains("pop"))return;k.style.setProperty("--d",Math.min(i,8)*30+"ms");k.classList.add("pop")})};
     new MutationObserver(run).observe(box,{childList:true});run()});
 })();
+
+/* Barre panier : visible quand le panier n'est pas vide et que le récapitulatif n'est pas à l'écran */
+var cbSeen=false;
+function cartBar(){const n=Object.keys(cart).length;$("cartbar").classList.toggle("on",n>0&&!cbSeen)}
+new IntersectionObserver(es=>{cbSeen=es[0].isIntersecting;cartBar()}).observe($("commande"));
 handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad()});
 }
 </script>
