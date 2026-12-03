@@ -571,7 +571,7 @@ function shopCard(i){
   const q=cart[i.id]||0,m=SHOP[i.id],plat=i.cat!=="farm",n=plat?i.name.replace("Plat ",""):"";
   const title=m?m[0]:i.name,badge=m&&m[1]?`<span class="sc-badge ${m[2]}">${m[1]}</span>`:"";
   const sub=plat?i.unit:(i.unit||"Shulker pleine · 27 stacks");
-  return `<div class="sc${q?" on":""}">${badge}<div class="sc-img" aria-hidden="true">${plat?`<span class="sc-plat">${n}</span>`:`<img src="img/${i.id}.png" alt="" loading="lazy">`}</div>
+  return `<div class="sc${q?" on":""}">${badge}<div class="sc-img" aria-hidden="true">${plat?`<span class="sc-plat">${n}</span>`:`<img src="img/${i.id}.png" alt="" decoding="sync">`}</div>
     <div class="sc-b"><h3>${esc(plat?i.name:title)}</h3><small>${esc(sub)}</small><div class="sc-price"><b>${fmt(i.price)}</b><span>${plat?"":"/ shulker"}</span></div>
     <div class="sc-act">${stepper(i.id,i.name,q,plat)}</div></div></div>`;
 }
@@ -592,7 +592,7 @@ function ballCard(){
   const cur=list.find(i=>i.id===ballSel),tier=cur.metal,inCart=list.filter(i=>cart[i.id]>0),n=ballCount();
   const opt=i=>`<option value="${i.id}" ${i.id===ballSel?"selected":""}>${esc(i.name.replace("Shulker de ",""))}${cart[i.id]?` (${cart[i.id]})`:""}</option>`;
   const T=[["cuivre","Cuivre",600],["fer","Fer",800],["or","Or",1000]];
-  return `<div class="sc wide${inCart.length?" on":""}"><span class="sc-badge">Dès 600 $</span><div class="sc-img" aria-hidden="true"><img src="img/balls.png" alt="" loading="lazy"></div>
+  return `<div class="sc wide${inCart.length?" on":""}"><span class="sc-badge">Dès 600 $</span><div class="sc-img" aria-hidden="true"><img src="img/balls.png" alt="" decoding="sync"></div>
     <div class="sc-b"><h3>Poké Balls</h3><small>${list.length} Balls au choix · max ${BALL_MAX} shulkers par personne${n?` · ${n} dans ta commande`:""}</small>
     <div class="tiers" role="group" aria-label="Matériau">${T.map(([k,l,p])=>`<button type="button" data-tier="${k}" aria-pressed="${k===tier}">${l}<b>${fmt(p)}</b></button>`).join("")}</div>
     <select id="ballSel" aria-label="Choisir la Ball">${list.filter(i=>i.metal===tier).map(opt).join("")}</select>
@@ -602,7 +602,7 @@ function ballCard(){
 function berryCard(){
   const list=ITEMS.filter(i=>i.cat==="berry");if(!berrySel)berrySel=list[0].id;
   const cur=list.find(i=>i.id===berrySel),inCart=list.filter(i=>cart[i.id]>0).length;
-  return `<div class="sc wide${inCart?" on":""}"><div class="sc-img" aria-hidden="true"><img class="pix" src="img/baies.png" alt="" loading="lazy"></div>
+  return `<div class="sc wide${inCart?" on":""}"><div class="sc-img" aria-hidden="true"><img class="pix" src="img/baies.png" alt="" decoding="sync"></div>
     <div class="sc-b"><h3>Baies</h3><small>${list.length} baies au choix${inCart?` · ${inCart} type${inCart>1?"s":""} dans ta commande`:""}</small>
     <select id="berrySel" aria-label="Choisir la baie">${list.map(i=>`<option value="${i.id}" ${i.id===berrySel?"selected":""}>${esc(i.name.replace("Shulker de ",""))}${cart[i.id]?` (${cart[i.id]})`:""}</option>`).join("")}</select>
     <div class="sc-price"><b>${fmt(BERRY_PRICE)}</b><span>/ shulker</span></div>
@@ -1056,7 +1056,8 @@ async function mkLoad(){try{MK=await mkCall({action:"state"})}catch(e){if(!MK)MK
   document.querySelectorAll(".note").forEach(n=>{if(/^Chargement/.test(n.textContent.trim()))n.classList.add("loading")});
   if(calm)return;
   // Les mises à jour automatiques (toutes les 30 s) ne clignotent pas : on n'anime que juste après une action du visiteur
-  let lastAct=-1e9;["click","input","keydown","change"].forEach(t=>addEventListener(t,()=>{lastAct=performance.now()},true));
+  let lastAct=-1e9;["input","change"].forEach(t=>addEventListener(t,e=>{if(!e.target.closest("#catalog"))lastAct=performance.now()},true));
+  addEventListener("click",e=>{if(e.target.closest("#services .tabs button"))lastAct=performance.now()},true);
   // Apparition douce au défilement
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   const reveal=(el,d=0)=>{if(el.classList.contains("rv"))return;el.classList.add("rv");el.style.setProperty("--d",d+"ms");io.observe(el)};
