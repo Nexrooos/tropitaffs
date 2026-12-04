@@ -18,7 +18,8 @@ module.exports.redis = async (cmd) => {
 };
 
 // Comptes Discord bannis du site (commandes impossibles, abusives ou sans l'argent).
-// Ils ne peuvent plus commander, faire de demande de Pokémon ni acheter de tickets.
+// Ils ne peuvent plus commander, faire de demande de Pokémon, faire d'offre au marché ni acheter de tickets.
 module.exports.BANNED = [
+  "300331354292224001", // qaidu
 ];
 module.exports.BAN_MSG = "Tu as été banni du site TropiTaffs. Contacte l'équipe sur Discord si tu penses que c'est une erreur.";
