@@ -65,6 +65,7 @@ def depth(k, seen=()):
 # Rareté d'apparition dans la nature (meilleure rareté parmi les apparitions normales, forme de base)
 ORDER = ['common', 'uncommon', 'rare', 'ultra-rare']
 best, snack_only, struct_only = {}, {}, {}
+WHEN = {}  # conditions des apparitions naturelles : (moment, pluie obligatoire)
 # Apparitions limitées à une structure (village, ruines, pyramide...) : ne comptent que s'il n'y a rien d'autre
 STRUCT = {'urban','mansion','mansion_dining','mansion_bedrooms','trail_ruins','derelict','jungle_pyramid','desert_pyramid','ocean_ruins','ocean_monument','nether_structures','illager_structures','ancient_city','ruined_portal','nether_fossil','pillager_outpost','end_city','stronghold'}
 for f in glob.glob(SPAWN + '/**/*.json', recursive=True):
@@ -80,6 +81,9 @@ for f in glob.glob(SPAWN + '/**/*.json', recursive=True):
             breed = [t.split('=')[1] for t in parts[1:] if t.startswith('bull_breed=')]
             k = k + '|' + reg[0] + ('|' + breed[0] if breed else '')
         target = snack_only if (sp.get('condition') or {}).get('isPokeSnack') else struct_only if STRUCT & set(sp.get('presets', [])) else best
+        if target is best:
+            cd = sp.get('condition') or {}
+            WHEN.setdefault(k, []).append((cd.get('timeRange'), cd.get('isRaining') is True or cd.get('isThundering') is True))
         if k not in target or ORDER.index(sp['bucket']) < ORDER.index(target[k]): target[k] = sp['bucket']
     # Troupeaux (Cobblemon 1.8) : apparitions naturelles en groupe. Un membre minoritaire du troupeau
     # (moins de 25 % du poids) compte un cran plus rare que le troupeau lui-même.
@@ -138,6 +142,24 @@ for root, members in fams.items():
             mons.append({'id': f"{n}-{reg}" + (f"-{breed}" if breed else ''), 'n': n, 'fr': name, 'en': f"{d['name']} {fm.get('name')}",
                          'ab': fnormal, 'tc': fhidden[0] if fhidden else None, 'r': rarity(fk), 'reg': 1})
     out.append(mons)
+# Contraintes d'apparition (toutes les apparitions naturelles doivent l'avoir) + corrections de terrain Tropimon
+TERRAIN = {'173': ['night'], '35': ['night'], '335': ['rare']}  # Mélo et Mélofée : seulement la nuit ; Mangriff : très rare à trouver
+def keyof(m):
+    if not m.get('reg'): return norm(m['en'].split(' ')[0])
+    return None
+for fam in out:
+    for m in fam:
+        flags = []
+        k = keyof(m)
+        w = WHEN.get(k) if k else None
+        if w:
+            times = {t for t, _ in w}
+            if times == {'night'}: flags.append('night')
+            elif times == {'day'}: flags.append('day')
+            if all(r for _, r in w): flags.append('rain')
+        for f in TERRAIN.get(m['id'], []):
+            if f not in flags: flags.append(f)
+        if flags: m['c'] = flags
 # Pré-évolution réelle de chaque entrée (champ 'p'), d'après preEvolution de Cobblemon :
 # ex. Perrserker vient de Miaouss de Galar, Raichu d'Alola vient du Pikachu normal.
 ids = {m['id'] for fam in out for m in fam}

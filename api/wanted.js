@@ -22,9 +22,14 @@ const rLabel = (r) => (RAR[rKey(r)] || RAR.none) + (r.endsWith("*") ? " (Poké S
 function difficulty(id, iv, tc, shiny) {
   // Rareté la plus facile parmi le Pokémon et ses vraies pré-évolutions (champ p), ex. Perrserker <- Miaouss de Galar
   const fam = FAM_OF.get(id);
+  // + contraintes d'apparition (nuit, jour, pluie, terrain) et part dans le meilleur habitat (même calcul que le site)
+  const spawnPts = (m) => { let p = RPTS[rKey(m.r)]; const c = m.c || [];
+    if (c.includes("night") || c.includes("day")) p++; if (c.includes("rain")) p++; if (c.includes("rare")) p++;
+    const h = HABITATS[m.id]; if (h && !c.includes("rare")) { const part = h[1] / 1000; if (part < 0.04) p += 2; else if (part < 0.1) p++; }
+    return p; };
   let m = fam.find((x) => x.id === id), easiest = 99;
-  for (let k = 0; m && k < 5; k++) { easiest = Math.min(easiest, RPTS[rKey(m.r)]); m = m.p && fam.find((x) => x.id === m.p); }
-  const pts = easiest + (shiny ? SHINY_PTS : ivPoints(iv)) + (tc ? 2 : 0);
+  for (let k = 0; m && k < 5; k++) { if (k === 0 || rKey(m.r) !== "none") easiest = Math.min(easiest, spawnPts(m)); m = m.p && fam.find((x) => x.id === m.p); }
+  const pts = easiest + (shiny ? SHINY_PTS : ivPoints(iv)) + (tc ? 3 : 0);
   return DIFF.find((d) => pts <= d[0])[1];
 }
 

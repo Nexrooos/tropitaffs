@@ -736,9 +736,16 @@ const RPTS={common:0,uncommon:1,rare:2,"ultra-rare":3,none:2};
 const STATS=["PV","Attaque","Défense","Atq. Spé.","Déf. Spé.","Vitesse"];
 function ivPoints(iv){const p=iv.filter(v=>v===31).length,hi=iv.some(v=>v>=25&&v<31);return Math.min(5,[0,1,2,3,4,5,5][p]+(hi?1:0))}
 const DIFF=[[1,"Facile","#2f9e55"],[3,"Moyen","#3b6fd8"],[5,"Difficile","#8e44c9"],[7,"Très difficile","#d9730d"],[99,"Extrême","#e3352f"]];
+// Difficulté d'un Pokémon à trouver : rareté + contraintes (nuit, jour, pluie, terrain) + part dans son meilleur habitat
+function spawnPts(m){const why=[];let p=RPTS[rKey(m.r)];const c=m.c||[];
+  if(c.includes("night")){p++;why.push("n'apparaît que la nuit")}else if(c.includes("day")){p++;why.push("n'apparaît que le jour")}
+  if(c.includes("rain")){p++;why.push("n'apparaît que sous la pluie")}
+  if(c.includes("rare")){p++;why.push("très rare à trouver")}
+  const h=HAB&&HAB[m.id];if(h&&!c.includes("rare")){const part=h[1]/1000;if(part<.04){p+=2;why.push(`à peine ${Math.round(part*100)||1} % des apparitions de sa rareté dans son meilleur habitat`)}else if(part<.1){p++;why.push(`seulement ${Math.round(part*100)} % des apparitions de sa rareté dans son meilleur habitat`)}}
+  return{p,why}}
 function pkDifficulty(fam,id,iv,tc,shiny){
-  let m=fam.find(x=>x.id===id),easiest=99;for(let k=0;m&&k<5;k++){easiest=Math.min(easiest,RPTS[rKey(m.r)]);m=m.p&&fam.find(x=>x.id===m.p)}
-  const pts=easiest+(shiny?4:ivPoints(iv))+(tc?2:0);const d=DIFF.find(x=>pts<=x[0]);return{pts,label:d[1],color:d[2],pct:Math.min(100,Math.round((pts+1)/11*100))};
+  let m=fam.find(x=>x.id===id),best=null;for(let k=0;m&&k<5;k++){if(k===0||rKey(m.r)!=="none"){const s=spawnPts(m);if(!best||s.p<best.p)best={...s,fr:m.fr,self:k===0}}m=m.p&&fam.find(x=>x.id===m.p)}
+  const pts=best.p+(shiny?4:ivPoints(iv))+(tc?3:0);const d=DIFF.find(x=>pts<=x[0]);return{pts,label:d[1],color:d[2],pct:Math.min(100,Math.round((pts+1)/12*100)),why:best.why,via:best.self?null:best.fr};
 }
 
 let PK=null,HAB=null,pkShown=40,pkSel=null;
@@ -783,7 +790,7 @@ function pkRenderForm(msg){
   const syncDiff=()=>{const id=$("pkMon").value,m=fam.find(x=>x.id===id),tc=!!m.tc&&$("pkAb").value===m.tc,sh=isShiny(),d=pkDifficulty(fam,id,getIv(),tc,sh);
     $("pkIvBox").hidden=sh;$("pkShinyNote").hidden=!sh;
     $("pkDiff").innerHTML=`<div>Rareté de ${esc(m.fr)} : ${rBadge(m.r)}</div><div>Difficulté estimée : <b style="color:${d.color}">${d.label}</b></div><div class="bar"><i style="width:${d.pct}%;background:${d.color}"></i></div>
-      <span class="hint">Calculée avec la rareté (la forme la plus facile à trouver parmi ce Pokémon et ses pré-évolutions), ${sh?"le shiny":"les IV demandés"}${tc?" et le talent caché (TC), qui augmente pas mal la difficulté":""}.</span>${pkCostHtml(fam,id,tc,sh)}`;};
+      <span class="hint">Calculée avec la rareté${d.via?` (en farmant ${esc(d.via)}, plus facile à trouver)`:""}${d.why.length?`, le fait qu'il ${d.why.join(", ")}`:""}, ${sh?"le shiny":"les IV demandés"}${tc?" et le talent caché (TC), qui augmente beaucoup la difficulté":""}.</span>${pkCostHtml(fam,id,tc,sh)}`;};
   const COST_ON=false; // coût estimé du farm désactivé en attendant les données de l'équipe
   const pkCostHtml=(fam,id,tc,sh)=>{if(!COST_ON)return "";const e=window.TTPrice&&TTPrice.estimate(fam,id,getIv(),tc,sh,HAB);if(!e)return sh?`<div class="pkcost"><span class="hint">Pas d'estimation de coût pour les shiny : ça dépend surtout de la chance.</span></div>`:"";
     const offer=parseInt($("pkPrice").value.replace(/\D/g,""),10),low=offer>0&&offer<e.price,sn=Math.round(e.snacks);
