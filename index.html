@@ -436,7 +436,7 @@ S.innerHTML=`<g transform="scale(4)">${o}</g><text x="896" y="414" text-anchor="
 
 <section class="band lot" id="loterie"><div class="wrap">
   <h2 class="px">Loterie TropiTaffs</h2>
-  <p class="lead">Achète des tickets, la cagnotte grossit à chaque ticket. Un gagnant est tiré au sort à chaque tirage et remporte 90 % de la cagnotte. Pour la loterie, tout passe par <b>Nexro</b> (Nexro_ en jeu) : c'est à lui que tu paies tes tickets.</p>
+  <p class="lead">Achète des tickets, la cagnotte grossit à chaque ticket. Un gagnant est tiré au sort à chaque tirage et remporte 90 % de la cagnotte. Pour la loterie, tout passe par <b>Nexro</b> (Nexro_ en jeu) : c'est à lui que tu paies tes tickets. <b>3 tickets maximum par personne</b> et par tirage, pour laisser sa chance à tout le monde.</p>
   <div id="lotApp" class="lotgrid"><p class="note">Chargement de la loterie…</p></div>
 </div></section>
 
@@ -942,7 +942,7 @@ function lotRender(msg){
     <label>Pseudo Tropimon *<input id="lotMc" maxlength="16" value="${esc($("mc").value||"")}" placeholder="Ex. Steve_42"></label>
     <div class="row"><div class="qty" style="margin:0"><button type="button" id="lotM" aria-label="Un ticket de moins">−</button><output id="lotQ">1</output><button type="button" id="lotP" aria-label="Un ticket de plus">+</button></div>
       <span class="tot" id="lotT">${fmt(price)}</span></div>
-    <p class="note" style="margin:0">Max ${L.config.max} tickets par personne et par tirage${owned?` (il t'en reste ${left})`:""}. Après l'achat, <b>paie le montant en jeu à Nexro</b> (pseudo Nexro_) : pour la loterie, tout passe par lui. Tes tickets comptent dès que le paiement est validé.</p>
+    <p class="note" style="margin:0"><b>Max ${L.config.max} tickets par personne</b> et par tirage${owned?` (il t'en reste ${left})`:""}. Après l'achat, <b>paie le montant en jeu à Nexro</b> (pseudo Nexro_) : pour la loterie, tout passe par lui. Tes tickets comptent dès que le paiement est validé.</p>
     <button class="btn red" type="button" id="lotBuy" ${left?"":"disabled"}>Acheter</button>`
     :`<p style="margin:0">Connecte-toi avec Discord pour acheter des tickets.</p><button class="btn discord" type="button" id="lotLogin">Connexion Discord</button>`}
     <div class="msg ${msg?"show "+msg[0]:""}" id="lotMsg" role="status">${msg?esc(msg[1]):""}</div>
