@@ -14,7 +14,8 @@ for (const fam of FAMILIES) for (const m of fam) { BY_ID.set(m.id, m); FAM_OF.se
 const RAR = { common: "Commun", uncommon: "Peu commun", rare: "Rare", "ultra-rare": "Ultra-rare", none: "Pas d'apparition (évolution, œuf ou fossile)" };
 const RPTS = { common: 0, uncommon: 1, rare: 2, "ultra-rare": 3, none: 2 };
 const STATS = ["PV", "Attaque", "Défense", "Atq. Spé.", "Déf. Spé.", "Vitesse"];
-const ivPoints = (iv) => Math.min(5, [0, 1, 2, 3, 4, 5, 5][iv.filter((v) => v === 31).length] + (iv.some((v) => v >= 25 && v < 31) ? 1 : 0));
+// Même calcul que le site : selon la vraie chance d'obtenir tous les minimums demandés
+const ivPoints = (iv) => { const P = iv.reduce((p, v) => p * (v > 0 ? (32 - v) / 32 : 1), 1); return P >= 1 ? 0 : Math.max(0, Math.round(1.35 * Math.log10(1 / P) - 0.8)); };
 const DIFF = [[1, "Facile"], [3, "Moyen"], [5, "Difficile"], [7, "Très difficile"], [99, "Extrême"]];
 const SHINY_PTS = 4;
 const rKey = (r) => r.replace("*", "");

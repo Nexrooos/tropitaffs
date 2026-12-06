@@ -734,7 +734,8 @@ const rKey=r=>r.replace("*","");
 const rBadge=r=>{const[l,c]=RAR[rKey(r)]||RAR.none;return `<span class="rb ${c}" title="${r.endsWith("*")?"Apparaît seulement avec un Poké Snack":""}">${l}${r.endsWith("*")?" · Snack":""}</span>`};
 const RPTS={common:0,uncommon:1,rare:2,"ultra-rare":3,none:2};
 const STATS=["PV","Attaque","Défense","Atq. Spé.","Déf. Spé.","Vitesse"];
-function ivPoints(iv){const p=iv.filter(v=>v===31).length,hi=iv.some(v=>v>=25&&v<31);return Math.min(5,[0,1,2,3,4,5,5][p]+(hi?1:0))}
+// Points d'IV selon la vraie chance d'obtenir tous les minimums demandés (IV tirés de 0 à 31) : chaque condition compte, pas seulement les 31
+function ivPoints(iv){const P=iv.reduce((p,v)=>p*(v>0?(32-v)/32:1),1);return P>=1?0:Math.max(0,Math.round(1.35*Math.log10(1/P)-.8))}
 const DIFF=[[1,"Facile","#2f9e55"],[3,"Moyen","#3b6fd8"],[5,"Difficile","#8e44c9"],[7,"Très difficile","#d9730d"],[99,"Extrême","#e3352f"]];
 // Difficulté d'un Pokémon à trouver : rareté + contraintes (nuit, jour, pluie, terrain) + part dans son meilleur habitat
 function spawnPts(m){const why=[];let p=RPTS[rKey(m.r)];const c=m.c||[];
