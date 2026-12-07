@@ -836,7 +836,12 @@ const wLabel=w=>(w.shiny?"✨ ":"")+w.pokemon+(w.shiny?" shiny":"");
 const wSpec=w=>w.shiny?"Shiny":ivShort(w.iv);
 const STATUS={open:["En attente","#7a4b00","#ffe1a8"],hunting:["En chasse","#0b4f8a","#cfe3f8"],sold:["Livré","#11602f","#c8f0d4"],cancelled:["Annulée","#555","#e4e4e4"]};
 const stTag=(w,extra="")=>{const[l,c,bg]=STATUS[w.status]||STATUS.open;return `<span class="dtag" style="color:${c};background:${bg};border-color:${bg}">${l}${extra}</span>`};
-async function wCall(payload){const r=await fetch("/api/wanted",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||"Erreur"),{status:r.status});return d}
+// Connexion Discord expirée (au bout de ~7 jours) : on déconnecte proprement et on le dit, au lieu d'afficher des listes vides
+let expiredShown=false;
+function sessionExpired(){if(!user)return;user=null;store.del("tt_user");renderAuth();
+  if(!expiredShown){expiredShown=true;mkToast("Ta connexion Discord a expiré : reconnecte-toi en haut de la page.",true)}
+  setTimeout(()=>{lotLoad();wLoad();mkLoad()},0)}
+async function wCall(payload){const r=await fetch("/api/wanted",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});if(r.status===401&&user)sessionExpired();const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||"Erreur"),{status:r.status});return d}
 
 function wRenderTeam(){
   if(!WREQ){$("pkAdmin").innerHTML="";return}
@@ -985,7 +990,7 @@ renderCatalog();renderRecap();
 let MK=null,mkBusy=false;
 const MKS=["PV","Atq","Déf","AtqS","DéfS","Vit"];
 function mkToast(t,err){let el=$("mkToast");if(!el){el=document.createElement("div");el.id="mkToast";el.className="mktoast";document.body.appendChild(el)}el.textContent=t;el.classList.toggle("err",!!err);el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)}
-async function mkCall(payload){const r=await fetch("/api/market",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});const d=await r.json().catch(()=>({error:"Réponse invalide du serveur."}));if(!r.ok)throw new Error(d.error||"Erreur");return d}
+async function mkCall(payload){const r=await fetch("/api/market",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});if(r.status===401&&user)sessionExpired();const d=await r.json().catch(()=>({error:"Réponse invalide du serveur."}));if(!r.ok)throw new Error(d.error||"Erreur");return d}
 const mkAvg=it=>Math.floor(it.iv.reduce((a,b)=>a+b,0)/6);
 const mkAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`};
 function mkCard(it){
