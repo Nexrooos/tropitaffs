@@ -58,7 +58,34 @@ async function notify(hook, payload) {
   } catch { return false; }
 }
 
+// Lien rapide de l'équipe : /api/wanted?k=<clé> affiche les Pokémon à farmer sans connexion Discord
+const QUICK_KEY = crypto.createHash("sha256").update("tt-poke-list:" + (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "")).digest("hex").slice(0, 20);
+const escH = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const STAT = ["PV", "Atq", "Déf", "AtqS", "DéfS", "Vit"];
+const spec = (w) => w.shiny ? "Shiny" : (w.iv || []).map((v, i) => (v === 31 ? `${STAT[i]} 31` : v > 0 ? `${STAT[i]} ≥ ${v}` : "")).filter(Boolean).join(" · ") || "IV peu importe";
+function quickPage(all) {
+  const act = all.filter((w) => w.status === "open" || w.status === "hunting").sort((a, b) => b.price - a.price);
+  const day = (t) => new Date(t).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "2-digit", month: "2-digit" });
+  const row = (w) => `<div class="r"><div class="t"><b>${escH(label(w))}</b>${w.tc ? ' <span class="tc">TC</span>' : ""}<span class="p">${fmt(w.price)}</span></div>
+<div class="s">${escH(spec(w))}${w.talent && w.talent !== "Peu importe" ? " · " + escH(w.talent) : ""}</div>
+<div class="m">${escH(w.mc)} (@${escH(w.name)}) · ${day(w.at)} · ${escH(w.difficulty || "")}${w.status === "hunting" ? ` · <span class="h">en chasse par ${escH(w.hunter || "?")}</span>` : ""}</div>${w.notes ? `<div class="n">« ${escH(w.notes)} »</div>` : ""}</div>`;
+  const hunting = act.filter((w) => w.status === "hunting"), open = act.filter((w) => w.status === "open");
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pokémon à farmer</title>
+<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#0e1a2b;color:#f3ecdf}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px;color:#f2b134;text-transform:uppercase;letter-spacing:.08em}p{color:#a9b3c4;margin:0 0 8px}
+.r{background:#16263d;border:1px solid #26395a;border-radius:12px;padding:10px 12px;margin-bottom:8px}.t{display:flex;gap:8px;align-items:baseline}.t b{font-size:17px}.p{margin-left:auto;font-weight:800;white-space:nowrap}
+.s{margin-top:3px}.m,.n{color:#a9b3c4;font-size:14px;margin-top:3px}.tc{background:#7c3aed;color:#fff;border-radius:5px;padding:0 5px;font-size:12px;font-weight:800}.h{color:#4fb3dc;font-weight:700}</style></head><body>
+<h1>Pokémon à farmer</h1><p>${act.length} demande${act.length > 1 ? "s" : ""} en cours, de la plus grosse offre à la plus petite. Mis à jour à chaque ouverture.</p>
+${hunting.length ? `<h2>En chasse (${hunting.length})</h2>${hunting.map(row).join("")}` : ""}
+<h2>À prendre (${open.length})</h2>${open.length ? open.map(row).join("") : "<p>Rien en attente, bien joué !</p>"}
+</body></html>`;
+}
+
 module.exports = async (req, res) => {
+  if (req.method === "GET" && req.query && req.query.k) {
+    if (String(req.query.k) !== QUICK_KEY) return res.status(403).send("Lien invalide.");
+    try { return res.status(200).setHeader("Content-Type", "text/html; charset=utf-8").send(quickPage(await loadAll())); }
+    catch { return res.status(503).send("Liste indisponible, réessaie."); }
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "Méthode non autorisée" });
   const hook = (process.env.WEBHOOK_URL || "").trim();
 
@@ -160,7 +187,7 @@ module.exports = async (req, res) => {
       }
       const list = all.filter((w) => w.status !== "removed")
         .sort((a, b) => (a.status === "sold") - (b.status === "sold") || b.price - a.price || a.at - b.at);
-      return res.status(200).json({ requests: list });
+      return res.status(200).json({ requests: list, quickKey: QUICK_KEY });
     }
   } catch (e) {
     console.error("wanted", e);

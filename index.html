@@ -843,12 +843,13 @@ function sessionExpired(){if(!user)return;user=null;store.del("tt_user");renderA
   setTimeout(()=>{lotLoad();wLoad();mkLoad()},0)}
 async function wCall(payload){const r=await fetch("/api/wanted",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});if(r.status===401&&user)sessionExpired();const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||"Erreur"),{status:r.status});return d}
 
+let WKEY=null;
 function wRenderTeam(){
   if(!WREQ){$("pkAdmin").innerHTML="";return}
   const act=WREQ.filter(w=>w.status==="open"||w.status==="hunting"),sold=WREQ.filter(w=>w.status==="sold"),canc=WREQ.filter(w=>w.status==="cancelled");
   const list=[...act,...canc,...(wShowSold?sold:[])],max=Math.max(1,...act.map(w=>w.price));
   $("pkAdmin").innerHTML=`<div class="wadm"><h3>Équipe : demandes par prix proposé</h3>
-    <p class="sum">${act.length} demande${act.length>1?"s":""} en cours${act.length?` · plus grosse offre <b style="white-space:nowrap">${fmt(act[0].price)}</b> (${esc(act[0].mc)}, ${esc(wLabel(act[0]))})`:""}. Privé : visible seulement par l'équipe. ${sold.length?`<button type="button" class="linkbtn" id="wToggle">${wShowSold?"Masquer":"Voir"} les ventes (${sold.length})</button>`:""}</p>
+    <p class="sum">${act.length} demande${act.length>1?"s":""} en cours${act.length?` · plus grosse offre <b style="white-space:nowrap">${fmt(act[0].price)}</b> (${esc(act[0].mc)}, ${esc(wLabel(act[0]))})`:""}. Privé : visible seulement par l'équipe.${WKEY?` <button type="button" class="linkbtn" data-wcopy="${location.origin}/api/wanted?k=${WKEY}">Copier le lien rapide</button> (à mettre en favori : la liste sans connexion)`:""} ${sold.length?`<button type="button" class="linkbtn" id="wToggle">${wShowSold?"Masquer":"Voir"} les ventes (${sold.length})</button>`:""}</p>
     ${list.length?list.map((w,i)=>`<div class="wrow${w.status==="sold"||w.status==="cancelled"?" done":""}" title="${esc(`${wLabel(w)} · ${wSpec(w)} · Talent : ${w.talent} · Rareté : ${w.rarity} · demandé le ${new Date(w.at).toLocaleString("fr-FR")}${w.notes?" · "+w.notes:""}`)}">
       <span class="wrank">${w.status==="open"||w.status==="hunting"?i+1:""}</span>
       <div class="wwho"><b>${esc(w.mc)} <span style="display:inline">@${esc(w.name)}</span></b><span>${esc(wLabel(w))} · ${esc(wSpec(w))}${w.tc?" · TC":""} · ${esc(w.difficulty)}</span></div>
@@ -859,6 +860,7 @@ function wRenderTeam(){
         :`${stTag(w," par le joueur")}<button type="button" data-w="${w.id}" data-wa="remove">Retirer</button>`}</div>
     </div>`).join(""):`<p class="note" style="margin:0">Aucune demande pour l'instant.</p>`}</div>`;
   const t=$("wToggle");if(t)t.onclick=()=>{wShowSold=!wShowSold;wRenderTeam()};
+  $("pkAdmin").querySelectorAll("button[data-wcopy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.wcopy);b.textContent="Lien copié !"}catch{prompt("Copie ce lien :",b.dataset.wcopy)}});
   $("pkAdmin").querySelectorAll("button[data-w]").forEach(b=>b.onclick=async()=>{
     const extra={};if(b.dataset.wa==="sold"){const v=parseInt(($("pkAdmin").querySelector(`[data-wp="${b.dataset.w}"]`).value||"").replace(/\D/g,""),10);if(!(v>0)){sfx("err");return}extra.price=v}
     b.disabled=true;try{WREQ=(await wCall({action:b.dataset.wa,id:b.dataset.w,...extra})).requests;sfx(b.dataset.wa==="sold"?"win":"add");wRenderTeam();if(b.dataset.wa==="sold"||b.dataset.wa==="reopen")wLoadSales()}catch(e){sfx("err");b.disabled=false;alertMsg(e.message)}});
@@ -902,7 +904,7 @@ async function wLoad(){
   if(!user){WREQ=null;MINE=null;wRenderTeam();wRenderMine();return}
   try{MINE=(await wCall({action:"mine"})).mine.filter(w=>w.status!=="cancelled"&&w.status!=="removed")}catch(e){MINE=null}
   wRenderMine();
-  try{WREQ=(await wCall({action:"list"})).requests}catch(e){WREQ=null}
+  try{const d=await wCall({action:"list"});WREQ=d.requests;WKEY=d.quickKey||null}catch(e){WREQ=null}
   wRenderTeam();
 }
 $("pkLegend").innerHTML=`<b>Rareté dans la nature :</b> ${["common","uncommon","rare","ultra-rare","none"].map(rBadge).join(" ")} <span class="note">« Pas d'apparition » = ne spawn pas dans la nature : à obtenir par évolution, œuf ou fossile.</span>`;
