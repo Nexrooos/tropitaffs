@@ -6,6 +6,7 @@ module.exports.ADMINS = [
   "1470525596885844080", // lewoodzz
   "373545014594240512", // Nairfol (demandes de Pokémon, ajoutée à la demande de Nexro)
   "1131350662379208824", // Pokémon seulement (ajouté à la demande de Nexro le 08/12/2026)
+  "1143781722882850946", // Tipooi, Pokémon seulement (ajouté à la demande de Nexro le 08/12/2026)
   ...(process.env.ADMIN_IDS || "").split(",").map((s) => s.trim()).filter(Boolean),
 ];
 const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
