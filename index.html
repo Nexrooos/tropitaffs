@@ -329,6 +329,21 @@ footer a{color:#ffcf7a}
 #hunt .hmsg{min-height:22px;margin-top:8px;font-weight:700}#hunt .hmsg.ok{color:#1f8a4c}#hunt .hmsg.err{color:#c0281f}
 #hunt .board{margin-top:14px;font-size:14px}#hunt .board li{display:flex;justify-content:space-between;border-bottom:1px solid #e2d3b0;padding:4px 0}
 #hunt .shake{animation:hshake .35s}@keyframes hshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ===== Noël ===== */
+.scene .a-xl,.scene .a-snow{pointer-events:none}.scene .a-snow{opacity:.85}
+@media (prefers-reduced-motion:no-preference){.scene .a-xl{animation:xl 1.2s steps(1) infinite}@keyframes xl{50%{opacity:.25}}
+  .scene .a-snow{animation:snowf 10s linear infinite}@keyframes snowf{from{transform:translate(0,0)}to{transform:translate(10px,165px)}}}
+body.xmas>header{border-bottom:0;box-shadow:0 4px 0 #1b1f2a}
+body.xmas>header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;pointer-events:none;
+  background:radial-gradient(circle 5px at 12px 9px,#ffd84a 98%,transparent) 0 0/96px 14px,radial-gradient(circle 5px at 36px 9px,#3fbf6a 98%,transparent) 0 0/96px 14px,radial-gradient(circle 5px at 60px 9px,#5aa0ff 98%,transparent) 0 0/96px 14px,radial-gradient(circle 5px at 84px 9px,#fff 98%,transparent) 0 0/96px 14px,
+  radial-gradient(ellipse 50px 6px at 24px -2px,transparent 92%,#1b1f2a 95%,transparent 100%) 0 0/48px 14px}
+@media (prefers-reduced-motion:no-preference){body.xmas>header::after{animation:garl 1.6s steps(1) infinite}@keyframes garl{50%{filter:brightness(.55) saturate(.7)}}}
+body.xmas .logo{position:relative}
+body.xmas .logo::after{content:"";position:absolute;left:30px;top:-6px;width:30px;height:24px;transform:rotate(-14deg);pointer-events:none;
+  background:radial-gradient(circle 5px at 25px 6px,#fff 96%,transparent),linear-gradient(#fff,#fff) 0 17px/30px 7px no-repeat,conic-gradient(from 200deg at 22px 4px,#d42020 0 70deg,transparent 70deg) 0 0/30px 17px no-repeat;border-radius:4px}
+#xsnow{position:fixed;inset:0;pointer-events:none;z-index:4}
+@media(max-width:600px){body.xmas>header{position:relative}}
 </style>
 </head>
 <body>
@@ -443,6 +458,21 @@ const hr=new Date().getHours();if(hr>=20||hr<7){fx+=`<rect class="a-night" x="0"
   WINS.forEach(([x,y,w,h],i)=>{if(i%3===2)return;fx+=`<rect class="a-lit" x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd76a" style="animation-delay:${-(i*1.7)%9}s"/><rect class="a-glow" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="#ffcf5a"/>`});
   [[150,104],[214,104],[60,108],[110,108],[250,108]].forEach(([x,y])=>fx+=`<circle class="a-lamp" cx="${x}" cy="${y}" r="9" fill="#ffd98a"/>`);
   for(let i=0;i<10;i++)fx+=`<rect class="a-fly" x="${(i*61+23)%290}" y="${20+(i*29)%90}" width="1" height="1" fill="#e9ff9a" style="animation-delay:${-i*.9}s"/>`}
+/* Noël (1er décembre – 6 janvier) : neige sur les toits, sapin, guirlande sur la grue, flocons */
+const _d=new Date(),XMAS=_d.getMonth()===11||(_d.getMonth()===0&&_d.getDate()<=6);window.XMAS=XMAS;
+if(XMAS){let x="";
+  const cap=(x0,y0,w)=>{x+=`<rect x="${x0}" y="${y0}" width="${w}" height="3" fill="#ffffff"/><rect x="${x0}" y="${y0+3}" width="${w}" height="1" fill="#d6e4f2"/>`;for(let i=x0+3;i<x0+w-2;i+=7)x+=`<rect x="${i}" y="${y0+3}" width="2" height="${2+(i%3)}" fill="#ffffff"/>`};
+  [[2,4,34],[46,8,40],[96,2,30],[4,52,30],[48,56,40]].forEach(([hx,hy,w])=>cap(hx-3,hy-2,w+6));
+  cap(bx-1,by-10,bw+2);cap(141,6,158);
+  /* sapin décoré */
+  const T=["....y....","...ygy...","....g....","...ggg...","..gGggg..","...ggg...","..ggGgg..",".ggggGgg.","..ggggg..",".gggGgggg","ggggggggg","....t....","...PPP..."],tp={y:"#ffd84a",g:"#2f8a4c",G:"#1d5c32",t:"#7a4a22",P:"#c0281f"};
+  const b2=o;o="";spr(T,tp,250,52);x+=o;o=b2;
+  [[253,57,"#e3352f"],[255,61,"#3b6fd8"],[252,60,"#ffd84a"],[256,58,"#ffffff"],[253,63,"#ffd84a"],[257,63,"#e3352f"],[251,63,"#ffffff"]].forEach(([lx,ly,c],i)=>x+=`<rect class="a-xl" x="${lx}" y="${ly}" width="1" height="1" fill="${c}" style="animation-delay:${-i*.37}s"/>`);
+  /* guirlande sur la flèche de la grue */
+  for(let gx2=145,i=0;gx2<296;gx2+=6,i++)x+=`<rect class="a-xl" x="${gx2}" y="14" width="2" height="2" fill="${["#e3352f","#ffd84a","#3fbf6a","#5aa0ff"][i%4]}" style="animation-delay:${-(i%5)*.3}s"/>`;
+  /* flocons */
+  for(let i=0;i<40;i++)x+=`<rect class="a-snow" x="${(i*67+11)%300}" y="${-((i*23)%150)}" width="${i%5?1:2}" height="${i%5?1:2}" fill="#fff" style="animation-delay:${-(i*.71)%12}s;animation-duration:${9+(i%5)*1.5}s"/>`;
+  fx+=x}
 S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="16" fill="#c03028">TT</text>`;
 }
 </script>
@@ -528,13 +558,21 @@ S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anc
   <div class="team" id="team"></div>
 </div></section>
 
-<button type="button" id="huntPill" hidden>🗺️ Jeu de piste · <b>5 000 $</b> à gagner</button>
+<button type="button" id="huntPill" hidden>🎄 Jeu de piste · <b>5 000 $</b> à gagner</button>
 <div id="hunt" hidden role="dialog" aria-modal="true" aria-labelledby="huntT"><div class="hb" id="huntBox"></div></div>
 <footer class="band"><div class="wrap">TropiTaffs, service de joueurs sur le serveur Tropimon. Site non officiel, non affilié à Nintendo, The Pokémon Company ni Mojang.</div></footer>
 
 <script src="price.js"></script>
 <script>
 {
+
+/* ===== Noël : classe + neige légère sur tout le site ===== */
+if(window.XMAS){document.body.classList.add("xmas");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=document.createElement("canvas");c.id="xsnow";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
+    const x=c.getContext("2d");let W,H,F=[];const dpr=Math.min(devicePixelRatio,2);
+    const size=()=>{W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;F=Array.from({length:Math.min(60,Math.round(innerWidth/28))},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.7)*dpr,s:(Math.random()*.5+.25)*dpr,w:Math.random()*6}))};
+    size();addEventListener("resize",size);
+    (function loop(t){if(!document.hidden){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.8)";for(const f of F){f.y+=f.s;f.x+=Math.sin(t/1500+f.w)*.3*dpr;if(f.y>H){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}}requestAnimationFrame(loop)})(0)}}
 /* ===== Petits sons rétro (Web Audio, aucun fichier) ===== */
 let AC=null,soundOn=true;
 try{soundOn=localStorage.getItem("tt_sound")!=="0"}catch{}
@@ -1236,27 +1274,29 @@ function hRender(msg,cls){
   if(!H){box.innerHTML=`<button class="hx" data-hx aria-label="Fermer">×</button><h2 id="huntT">Jeu de piste</h2><p>Chargement…</p>`;return}
   const prize=fmt(H.prize),me=H.me;let b="";
   if(H.winner&&!(me&&me.done)) b=`<div class="clue">🏆 Le trésor a été trouvé par <b>${esc(H.winner.mc)}</b>. Bravo à lui ! Reste connecté, d'autres chasses arriveront.</div>`;
+  else if(me&&me.done&&H.isAdmin) b=`<div class="clue">🎉 <b>Test réussi !</b> Tu as tout résolu. Comme tu fais partie de l'équipe, ça ne compte pas et rien n'a été annoncé.</div>`;
   else if(me&&me.done) b=H.winner&&H.winner.mc!==me.mc?`<div class="clue">Tu as tout résolu, mais <b>${esc(H.winner.mc)}</b> a été plus rapide. Bien joué quand même !</div>`:`<div class="clue">🎉 <b>Tu as trouvé le trésor !</b> Nexro va te contacter sur Discord pour te donner tes ${prize}.</div>`;
-  else if(H.isAdmin) b=`<div class="clue">Tu fais partie de l'équipe, tu ne peux pas participer. Voici l'avancée des joueurs.</div>`;
   else if(!user) b=`<p>Un trésor de <b>${prize}</b> est caché sur ce site. Le premier qui résout toutes les énigmes le remporte.</p><div class="clue"><b>Premier indice :</b> sur le chantier de l'accueil, la grue transporte bien plus qu'une shulker. Attrape ce qui pend au bout de son câble.</div><button class="btn" data-hlogin style="width:100%">Connecte-toi avec Discord pour jouer</button>`;
   else if(!me&&!hEntry) b=`<p>Un trésor de <b>${prize}</b> est caché sur ce site. Le premier qui résout toutes les énigmes le remporte.</p><div class="clue"><b>Premier indice :</b> sur le chantier de l'accueil, la grue transporte bien plus qu'une shulker. Attrape ce qui pend au bout de son câble.</div><p class="note">${H.players} joueur${H.players>1?"s":""} déjà dans la course.</p>`;
   else if(!me) b=`<div class="clue">✨ <b>Bien vu, tu as trouvé l'entrée !</b> Indique ton pseudo Tropimon pour qu'on puisse te payer si tu gagnes.</div><form data-hstart><input name="mc" maxlength="16" placeholder="Pseudo en jeu" value="${esc(($("mkMc")&&$("mkMc").value)||($("mc")&&$("mc").value)||"")}" required><button class="btn red">Commencer</button></form>`;
   else b=`${dots(me.step,me.total)}<div class="clue"><b>Énigme ${me.step+1} sur ${me.total}</b><br>${esc(me.clue).replace(/\/noel\/[a-z0-9-]+/g,m=>`<a href="${m}" target="_blank" rel="noopener"><b>tropitaffs.vercel.app${m}</b></a>`)}</div><form data-hans><input name="a" maxlength="80" placeholder="Ta réponse" autocomplete="off" required><button class="btn red">Valider</button></form><p class="note">Majuscules et accents ne comptent pas. Une réponse toutes les 3 secondes.</p>`;
   let board="";
   if(H.isAdmin&&H.board)board=`<div class="board"><b>Joueurs (${H.board.length})</b><ul style="list-style:none;padding:0;margin:6px 0 0">${H.board.map(p=>`<li><span>${esc(p.mc)} <span class="note">@${esc(p.name)}</span></span><b>${p.step}/${H.total}</b></li>`).join("")||"<li>Personne pour l'instant.</li>"}</ul></div>`;
+  if(H.isAdmin)b=`<p class="note" style="margin:0 0 6px">🧪 <b>Mode test équipe</b> : tu peux jouer, mais ta victoire ne compte pas.${me?` <button type="button" class="linkbtn" data-hrestart>Recommencer depuis le début</button>`:""}</p>`+b;
   box.innerHTML=`<button class="hx" data-hx aria-label="Fermer">×</button><h2 id="huntT">🗺️ Jeu de piste</h2>${b}<div class="hmsg ${cls||""}" role="status">${msg||""}</div>${board}`;
   const i=box.querySelector("form input");if(i)setTimeout(()=>i.focus(),30);
 }
 function hOpen(){wrap.hidden=false;hRender();hLoad()}
 function hClose(){wrap.hidden=true}
 pill.onclick=hOpen;
-wrap.addEventListener("click",e=>{if(e.target===wrap||e.target.closest("[data-hx]"))hClose();if(e.target.closest("[data-hlogin]"))login()});
+wrap.addEventListener("click",e=>{if(e.target===wrap||e.target.closest("[data-hx]"))hClose();if(e.target.closest("[data-hlogin]"))login();
+  if(e.target.closest("[data-hrestart]"))hCall({action:"restart"}).then(()=>{H.me=null;hEntry=false;hRender("Progression effacée. Retrouve l'entrée !","ok");hLoad()}).catch(err=>hRender(esc(err.message),"err"))});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!wrap.hidden)hClose()});
 wrap.addEventListener("submit",async e=>{e.preventDefault();if(hBusy)return;const f=e.target;hBusy=true;
   try{
     if(f.matches("[data-hstart]")){const d=await hCall({action:"start",mc:f.mc.value});H.me=d.me;hRender("C'est parti ! Bonne chance.","ok")}
     else{const d=await hCall({action:"answer",answer:f.a.value});H.me=d.me;
-      if(d.won){hRender();mkToast("🏆 Tu as trouvé le trésor !");hLoad()}
+      if(d.won){hRender();mkToast(d.test?"🧪 Test réussi, jusqu'au bout !":"🏆 Tu as trouvé le trésor !");hLoad()}
       else if(d.late){hLoad()}
       else if(d.right)hRender("✅ Bonne réponse ! Énigme suivante :","ok");
       else{hRender("❌ Ce n'est pas ça, cherche encore.","err");box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake")}}

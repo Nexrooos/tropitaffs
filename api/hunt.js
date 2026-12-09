@@ -73,9 +73,9 @@ module.exports = async (req, res) => {
     if (action === "state") {
       const out = { on: on && !win, prize, total: N, winner: win ? { name: win.name, mc: win.mc, at: win.at } : null, me: null, isAdmin };
       const all = parse(await redis(["HGETALL", "hunt:prog"]));
-      out.players = Object.keys(all).length;
+      out.players = Object.keys(all).filter((id) => !ADMINS.includes(id)).length;
       if (user) out.me = view(all[user.id]) ;
-      if (isAdmin) out.board = Object.entries(all).map(([id, p]) => ({ id, name: p.name, mc: p.mc, step: p.step, t: p.t })).sort((a, b) => b.step - a.step || a.t - b.t);
+      if (isAdmin) out.board = Object.entries(all).filter(([id]) => !ADMINS.includes(id)).map(([id, p]) => ({ id, name: p.name, mc: p.mc, step: p.step, t: p.t })).sort((a, b) => b.step - a.step || a.t - b.t);
       return res.json(out);
     }
 
@@ -91,7 +91,8 @@ module.exports = async (req, res) => {
     if (!on) return res.status(400).json({ error: "Il n'y a pas de jeu de piste en cours." });
     if (win) return res.status(400).json({ error: `Trop tard, le trésor a déjà été trouvé par ${win.mc}.` });
     if (BANNED.includes(user.id)) return res.status(403).json({ error: BAN_MSG });
-    if (isAdmin) return res.status(403).json({ error: "L'équipe connaît les réponses, elle ne peut pas participer 😉" });
+    // L'équipe peut tester le jeu, mais sa victoire ne compte pas
+    if (action === "restart") { await redis(["HDEL", "hunt:prog", user.id]); return res.json({ ok: true }); }
 
     // ---------- Commencer ----------
     if (action === "start") {
@@ -116,6 +117,7 @@ module.exports = async (req, res) => {
       p.step += 1; p.t = Date.now();
       await redis(["HSET", "hunt:prog", user.id, JSON.stringify(p)]);
       if (p.step < N) return res.json({ right: true, me: view(p) });
+      if (isAdmin) return res.json({ won: true, test: true, prize, me: view(p) });
       // Dernière énigme : le premier qui arrive ici gagne (verrou Redis)
       const w = { id: user.id, name: p.name, mc: p.mc, at: Date.now() };
       const got = await redis(["SET", "hunt:win", JSON.stringify(w), "NX"]);
