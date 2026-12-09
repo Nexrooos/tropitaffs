@@ -20,6 +20,31 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+/* ===== Couche « pro » : nuit, profondeur, cartes 3D, reflets, ripple, panier ===== */
+.scene .a-night{opacity:.55;mix-blend-mode:multiply}.scene .a-lit{opacity:.9}.scene .a-glow{opacity:.16;filter:blur(2px)}.scene .a-lamp{opacity:.18;filter:blur(3px)}
+.scene .a-fly{opacity:0}
+.tilt.tilt.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+.tilt.tilt.hot{transition:transform .08s linear}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%)}
+.tilt.hot::before{opacity:1}
+.member,.mkc,.sc{position:relative}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.28;transform:scale(0);animation:ripple .6s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.tab-ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:11px;background:var(--ink);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1);z-index:0}
+#services .tabs{position:relative}#services .tabs button{position:relative;z-index:1;transition:color .3s}#services .tabs.slide button[aria-pressed=true]{background:transparent}
+.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.18)}}
+.flyer{position:fixed;z-index:80;pointer-events:none;width:56px;height:56px;object-fit:contain}
+#spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(120,170,255,.10),transparent 60%);opacity:0;transition:opacity .4s}
+.wordrv{display:inline-block;overflow:hidden;vertical-align:bottom}.wordrv>span{display:inline-block}
+.lotsparks{position:absolute;inset:0;pointer-events:none;z-index:0}.band.lot{position:relative}.band.lot>.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .scene .a-lit{animation:lit 9s steps(1) infinite}@keyframes lit{0%,86%{opacity:.9}88%{opacity:.35}90%,100%{opacity:.9}}
+  .scene .a-lamp{animation:lamp 3.2s ease-in-out infinite alternate}@keyframes lamp{to{opacity:.28}}
+  .scene .a-fly{animation:fly 5s ease-in-out infinite}@keyframes fly{0%,100%{opacity:0;transform:translate(0,0)}30%{opacity:.9}50%{transform:translate(6px,-4px)}70%{opacity:.6;transform:translate(-3px,-8px)}}
+  .rv .wordrv>span{transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.75,.25,1);transition-delay:calc(var(--i)*70ms + var(--d,0ms))}
+  .rv.in .wordrv>span{transform:none}
+}
+
 /* ===== Scène d'accueil vivante ===== */
 @media (prefers-reduced-motion:no-preference){
   .scene .a-hook{animation:hookMove 14s ease-in-out infinite}
@@ -322,7 +347,7 @@ const R=(x,y,w,h,c)=>{o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fil
 const OUT="#283038";
 function spr(rows,pal,x0,y0){rows.forEach((row,y)=>{let x=0;while(x<row.length){const ch=row[x];if(ch==="."){x++;continue}let n=1;while(row[x+n]===ch)n++;R(x0+x,y0+y,n,1,pal[ch]);x+=n}})}
 function box(x,y,w,h,fill){R(x-1,y-1,w+2,h+2,OUT);R(x,y,w,h,fill)}
-function win(x,y,w,h){box(x,y,w,h,"#68a8f0");R(x,y,Math.max(2,w>>2),h,"#a8d8f8");R(x,y+(h>>1),w,1,"#f8f8f8")}
+const WINS=[];function win(x,y,w,h){WINS.push([x,y,w,h]);box(x,y,w,h,"#68a8f0");R(x,y,Math.max(2,w>>2),h,"#a8d8f8");R(x,y+(h>>1),w,1,"#f8f8f8")}
 /* trottoirs pavés */
 R(0,0,300,150,"#d8d4c8");
 for(let y=0;y<150;y+=8)R(0,y,300,1,"#c4bfb2");
@@ -396,6 +421,11 @@ fx+=`<g class="a-hook">${HOOK}</g>`;
 [[164,50,0],[168,47,.4],[171,52,.9],[162,46,1.3]].forEach(([x,y,d])=>fx+=`<rect class="a-spark" x="${x}" y="${y}" width="1" height="1" fill="#ffe680" style="animation-delay:${d}s"/>`);
 for(let i=0;i<14;i++){const x=(i*53+17)%300,y=40+(i*37)%100;fx+=`<rect class="a-dust" x="${x}" y="${y}" width="1" height="1" fill="#fff" style="animation-delay:${-(i*0.73)%8}s;animation-duration:${7+(i%4)}s"/>`}
 fx+=cloud(0,30,90)+cloud(160,95,70);
+/* nuit (20 h – 7 h, heure du visiteur) : ville assombrie, fenêtres et lampadaires allumés */
+const hr=new Date().getHours();if(hr>=20||hr<7){fx+=`<rect class="a-night" x="0" y="0" width="300" height="150" fill="#0d1a45"/>`;
+  WINS.forEach(([x,y,w,h],i)=>{if(i%3===2)return;fx+=`<rect class="a-lit" x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd76a" style="animation-delay:${-(i*1.7)%9}s"/><rect class="a-glow" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="#ffcf5a"/>`});
+  [[150,104],[214,104],[60,108],[110,108],[250,108]].forEach(([x,y])=>fx+=`<circle class="a-lamp" cx="${x}" cy="${y}" r="9" fill="#ffd98a"/>`);
+  for(let i=0;i<10;i++)fx+=`<rect class="a-fly" x="${(i*61+23)%290}" y="${20+(i*29)%90}" width="1" height="1" fill="#e9ff9a" style="animation-delay:${-i*.9}s"/>`}
 S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="16" fill="#c03028">TT</text>`;
 }
 </script>
@@ -1123,6 +1153,55 @@ async function mkLoad(){try{MK=await mkCall({action:"state"})}catch(e){if(!MK)MK
 var cbSeen=false;
 function cartBar(){const n=Object.keys(cart).length;$("cartbar").classList.toggle("on",n>0&&!cbSeen)}
 new IntersectionObserver(es=>{cbSeen=es[0].isIntersecting;cartBar()}).observe($("commande"));
+
+/* ===== Couche « pro » : profondeur, cartes 3D, aimant, ripple, onglet glissant, panier animé ===== */
+(function pro(){
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer: fine)").matches;
+  // Titres de section : mots qui montent un par un
+  if(!calm)document.querySelectorAll(".band .wrap > h2").forEach(h=>{if(h.dataset.split)return;h.dataset.split=1;const words=h.textContent.trim().split(/\s+/);h.innerHTML=words.map((w,i)=>`<span class="wordrv"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ")});
+  // Ripple au clic
+  document.addEventListener("pointerdown",e=>{if(calm)return;const b=e.target.closest(".btn,.sc-add,.sc-step button,#services .tabs button,.mkact .btn,.cartbar a,.tiers button");if(!b)return;
+    const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="ripple";sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    if(getComputedStyle(b).position==="static")b.style.position="relative";b.style.overflow="hidden";b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
+  // Onglet glissant (Services)
+  const tabs=document.querySelector("#services .tabs");if(tabs){const ind=document.createElement("span");ind.className="tab-ind";tabs.prepend(ind);tabs.classList.add("slide");
+    const place=()=>{const on=tabs.querySelector("button[aria-pressed=true]");if(!on)return;ind.style.width=on.offsetWidth+"px";ind.style.transform=`translateX(${on.offsetLeft}px)`};
+    new MutationObserver(place).observe(tabs,{attributes:true,subtree:true,attributeFilter:["aria-pressed"]});addEventListener("resize",place);setTimeout(place,50);document.fonts&&document.fonts.ready.then(place)}
+  // Total qui rebondit quand il change
+  ["total","cbTotal"].forEach(id=>{const el=$(id);if(!el)return;let prev=el.textContent;new MutationObserver(()=>{if(calm||el.textContent===prev)return;prev=el.textContent;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}).observe(el,{childList:true,characterData:true,subtree:true})});
+  // L'image vole vers le panier quand on ajoute un article
+  $("catalog").addEventListener("click",e=>{if(calm)return;const b=e.target.closest('[data-d="1"]');if(!b)return;const card=b.closest(".sc"),img=card&&card.querySelector(".sc-img img");if(!img)return;
+    const from=img.getBoundingClientRect();requestAnimationFrame(()=>{const bar=$("cartbar"),to=(bar.classList.contains("on")?$("cbTotal"):document.querySelector('nav a[href="#commande"]')||bar).getBoundingClientRect();
+      const f=document.createElement("img");f.src=img.src;f.className="flyer";f.style.left=from.left+from.width/2-28+"px";f.style.top=from.top+from.height/2-28+"px";document.body.appendChild(f);
+      const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height/2-(from.top+from.height/2);
+      f.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(.8)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.25)`,opacity:.2}],{duration:700,easing:"cubic-bezier(.5,0,.6,1)"}).onfinish=()=>f.remove()})},true);
+  if(calm||!fine)return;
+  // Cartes en 3D qui suivent la souris, avec un reflet de lumière
+  const SEL=".sc,.mkc,.member";let cur=null;
+  document.addEventListener("pointermove",e=>{const c=e.target.closest(SEL);if(cur&&cur!==c){cur.classList.remove("hot");cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur=null}
+    if(!c)return;if(!c.classList.contains("tilt"))c.classList.add("tilt");cur=c;c.classList.add("hot");const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    c.style.setProperty("--ry",((px-.5)*7).toFixed(2)+"deg");c.style.setProperty("--rx",((.5-py)*7).toFixed(2)+"deg");c.style.setProperty("--gx",px*100+"%");c.style.setProperty("--gy",py*100+"%")},{passive:true});
+  document.addEventListener("pointerleave",()=>{if(cur){cur.classList.remove("hot");cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur=null}});
+  // Boutons aimantés
+  document.querySelectorAll(".hero .btn,.cartbar a").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener("pointerleave",()=>{b.style.transform=""})});
+  // Accueil en profondeur : la ville et la fenêtre bougent un peu avec la souris et au défilement
+  const hero=document.querySelector(".hero"),scene=$("scene"),dlg=document.querySelector(".dialog");let mx=0,my=0,sy=0,raf=0;
+  const apply=()=>{raf=0;scene.style.transform=`translate3d(${mx*-14}px,${my*-8+sy*.25}px,0) scale(1.04)`;dlg.style.translate=`${mx*8}px ${my*6}px`};
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;raf||(raf=requestAnimationFrame(apply))},{passive:true});
+  hero.addEventListener("pointerleave",()=>{mx=my=0;raf||(raf=requestAnimationFrame(apply))});
+  addEventListener("scroll",()=>{sy=Math.min(scrollY,700);raf||(raf=requestAnimationFrame(apply))},{passive:true});
+  scene.style.transition="transform .5s cubic-bezier(.2,.75,.25,1)";dlg.style.transition="translate .6s cubic-bezier(.2,.75,.25,1)";apply();
+  // Halo de lumière qui suit la souris sur les sections sombres
+  const spot=document.createElement("div");spot.id="spot";document.body.appendChild(spot);
+  document.addEventListener("pointermove",e=>{spot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const dark=e.target.closest("#loterie,#marche,#pokemon");spot.style.opacity=dark?1:0},{passive:true});
+  // Étincelles dorées qui flottent dans la loterie
+  const lot=$("loterie");if(lot){const cv=document.createElement("canvas");cv.className="lotsparks";lot.prepend(cv);const ctx=cv.getContext("2d");let W=0,H=0,vis=false;
+    const P=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.6,v:Math.random()*.25+.08,a:Math.random()*6.28}));
+    const size=()=>{W=cv.width=lot.offsetWidth;H=cv.height=lot.offsetHeight};size();addEventListener("resize",size);
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(draw)}).observe(lot);
+    function draw(){if(!vis)return;ctx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v/H*2;p.a+=.02;if(p.y<0){p.y=1;p.x=Math.random()}const x=p.x*W+Math.sin(p.a)*12,y=p.y*H,al=.35+.35*Math.sin(p.a*2);
+      ctx.fillStyle=`rgba(255,214,110,${al})`;ctx.fillRect(x,y,p.r*2,p.r*2)}requestAnimationFrame(draw)}}
+})();
 handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad()});
 }
 </script>
