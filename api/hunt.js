@@ -55,7 +55,13 @@ module.exports = async (req, res) => {
         const s = Array.isArray(body.steps) ? body.steps : [];
         const clean = s.map((x) => ({ q: str(x && x.q, 600), a: (Array.isArray(x && x.a) ? x.a : []).map(norm).filter(Boolean) })).filter((x) => x.q && x.a.length);
         if (!clean.length) return res.status(400).json({ error: "Aucune énigme valide." });
-        await redis(["SET", "hunt:cfg", JSON.stringify({ on: true, prize: Math.max(1, Math.floor(+body.prize || 5000)), steps: clean, start: Date.now() })]);
+        // Pages cachées (/noel/<slug>) : visibles seulement à partir d'une certaine énigme
+        const pages = {};
+        for (const [k, v] of Object.entries(body.pages || {})) {
+          const slug = str(k, 40).toLowerCase();
+          if (/^[a-z0-9-]+$/.test(slug) && v) pages[slug] = { step: Math.max(0, Math.floor(+v.step || 0)), title: str(v.title, 120), html: str(v.html, 20000) };
+        }
+        await redis(["SET", "hunt:cfg", JSON.stringify({ on: true, prize: Math.max(1, Math.floor(+body.prize || 5000)), steps: clean, pages, start: Date.now() })]);
         return res.json({ ok: true, steps: clean.length });
       }
       if (action === "stop") { if (cfg) await redis(["SET", "hunt:cfg", JSON.stringify({ ...cfg, on: false })]); return res.json({ ok: true }); }
@@ -71,6 +77,15 @@ module.exports = async (req, res) => {
       if (user) out.me = view(all[user.id]) ;
       if (isAdmin) out.board = Object.entries(all).map(([id, p]) => ({ id, name: p.name, mc: p.mc, step: p.step, t: p.t })).sort((a, b) => b.step - a.step || a.t - b.t);
       return res.json(out);
+    }
+
+    // ---------- Page cachée ----------
+    if (action === "page") {
+      const pg = cfg && cfg.pages && cfg.pages[str(body.slug, 40).toLowerCase()];
+      if (!pg) return res.status(404).json({ error: "Il n'y a rien ici… que de la neige." });
+      const p = isAdmin ? null : await me();
+      if (!isAdmin && !(p && p.step >= pg.step)) return res.status(403).json({ error: "Ce chemin est encore enneigé. Résous d'abord les énigmes précédentes." });
+      return res.json({ title: pg.title, html: pg.html });
     }
 
     if (!on) return res.status(400).json({ error: "Il n'y a pas de jeu de piste en cours." });

@@ -22,8 +22,8 @@
 [hidden]{display:none!important}
 /* ===== Couche « pro » : nuit, profondeur, cartes 3D, reflets, ripple, panier ===== */
 .scene .a-night{opacity:.55;mix-blend-mode:multiply}.scene .a-lit{opacity:.9}.scene .a-glow{opacity:.16;filter:blur(2px)}.scene .a-lamp{opacity:.18;filter:blur(3px)}
-.scene .a-fly{opacity:0}.scene .a-neon{filter:drop-shadow(0 0 4px #ff5fd2) drop-shadow(0 0 10px #ff2fb8)}.scene [data-hunt]{cursor:pointer}.scene .a-night,.scene .a-lit,.scene .a-glow,.scene .a-lamp,.scene .a-fly,.scene .a-cloud,.scene .a-dust,.scene .a-spark,.scene .a-neon{pointer-events:none}.scene .a-hook{pointer-events:auto}
-@media (prefers-reduced-motion:no-preference){.scene .a-glint{animation:glint 2.8s steps(1) infinite}@keyframes glint{0%,70%{opacity:0}72%,80%{opacity:1}82%,100%{opacity:0}}.scene .a-neon{animation:neon 6s steps(1) infinite}@keyframes neon{0%,92%{opacity:1}93%{opacity:.3}95%{opacity:1}96%{opacity:.4}97%,100%{opacity:1}}}
+.scene .a-fly{opacity:0}.scene [data-hunt]{cursor:pointer}.scene .a-night,.scene .a-lit,.scene .a-glow,.scene .a-lamp,.scene .a-fly,.scene .a-cloud,.scene .a-dust,.scene .a-spark,.scene .a-neon{pointer-events:none}.scene .a-hook{pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){.scene .a-glint{animation:glint 2.8s steps(1) infinite}@keyframes glint{0%,70%{opacity:0}72%,80%{opacity:1}82%,100%{opacity:0}}}
 .tilt.tilt.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.75,.25,1)}
 .tilt.tilt.hot{transition:transform .08s linear}
 .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%)}
@@ -443,8 +443,7 @@ const hr=new Date().getHours();if(hr>=20||hr<7){fx+=`<rect class="a-night" x="0"
   WINS.forEach(([x,y,w,h],i)=>{if(i%3===2)return;fx+=`<rect class="a-lit" x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd76a" style="animation-delay:${-(i*1.7)%9}s"/><rect class="a-glow" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="#ffcf5a"/>`});
   [[150,104],[214,104],[60,108],[110,108],[250,108]].forEach(([x,y])=>fx+=`<circle class="a-lamp" cx="${x}" cy="${y}" r="9" fill="#ffd98a"/>`);
   for(let i=0;i<10;i++)fx+=`<rect class="a-fly" x="${(i*61+23)%290}" y="${20+(i*29)%90}" width="1" height="1" fill="#e9ff9a" style="animation-delay:${-i*.9}s"/>`}
-let neon="";if(hr>=20||hr<7){const w=String.fromCharCode(...[80,76,81,88,76,87].map(c=>c-3));neon=`<text class="a-neon" x="808" y="226" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="14" fill="#ff5fd2">${w}</text>`}
-S.innerHTML=`<g transform="scale(4)">${o}${fx}</g>${neon}<text x="896" y="414" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="16" fill="#c03028">TT</text>`;
+S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="16" fill="#c03028">TT</text>`;
 }
 </script>
 
@@ -1242,7 +1241,7 @@ function hRender(msg,cls){
   else if(!user) b=`<p>Un trésor de <b>${prize}</b> est caché sur ce site. Le premier qui résout toutes les énigmes le remporte.</p><div class="clue"><b>Premier indice :</b> sur le chantier de l'accueil, la grue transporte bien plus qu'une shulker. Attrape ce qui pend au bout de son câble.</div><button class="btn" data-hlogin style="width:100%">Connecte-toi avec Discord pour jouer</button>`;
   else if(!me&&!hEntry) b=`<p>Un trésor de <b>${prize}</b> est caché sur ce site. Le premier qui résout toutes les énigmes le remporte.</p><div class="clue"><b>Premier indice :</b> sur le chantier de l'accueil, la grue transporte bien plus qu'une shulker. Attrape ce qui pend au bout de son câble.</div><p class="note">${H.players} joueur${H.players>1?"s":""} déjà dans la course.</p>`;
   else if(!me) b=`<div class="clue">✨ <b>Bien vu, tu as trouvé l'entrée !</b> Indique ton pseudo Tropimon pour qu'on puisse te payer si tu gagnes.</div><form data-hstart><input name="mc" maxlength="16" placeholder="Pseudo en jeu" value="${esc(($("mkMc")&&$("mkMc").value)||($("mc")&&$("mc").value)||"")}" required><button class="btn red">Commencer</button></form>`;
-  else b=`${dots(me.step,me.total)}<div class="clue"><b>Énigme ${me.step+1} sur ${me.total}</b><br>${esc(me.clue)}</div><form data-hans><input name="a" maxlength="80" placeholder="Ta réponse" autocomplete="off" required><button class="btn red">Valider</button></form><p class="note">Majuscules et accents ne comptent pas. Une réponse toutes les 3 secondes.</p>`;
+  else b=`${dots(me.step,me.total)}<div class="clue"><b>Énigme ${me.step+1} sur ${me.total}</b><br>${esc(me.clue).replace(/\/noel\/[a-z0-9-]+/g,m=>`<a href="${m}" target="_blank" rel="noopener"><b>tropitaffs.vercel.app${m}</b></a>`)}</div><form data-hans><input name="a" maxlength="80" placeholder="Ta réponse" autocomplete="off" required><button class="btn red">Valider</button></form><p class="note">Majuscules et accents ne comptent pas. Une réponse toutes les 3 secondes.</p>`;
   let board="";
   if(H.isAdmin&&H.board)board=`<div class="board"><b>Joueurs (${H.board.length})</b><ul style="list-style:none;padding:0;margin:6px 0 0">${H.board.map(p=>`<li><span>${esc(p.mc)} <span class="note">@${esc(p.name)}</span></span><b>${p.step}/${H.total}</b></li>`).join("")||"<li>Personne pour l'instant.</li>"}</ul></div>`;
   box.innerHTML=`<button class="hx" data-hx aria-label="Fermer">×</button><h2 id="huntT">🗺️ Jeu de piste</h2>${b}<div class="hmsg ${cls||""}" role="status">${msg||""}</div>${board}`;
@@ -1264,9 +1263,6 @@ wrap.addEventListener("submit",async e=>{e.preventDefault();if(hBusy)return;cons
   }catch(err){hRender(esc(err.message),"err")}finally{hBusy=false}});
 /* l'entrée : le crochet de la grue */
 const scene=$("scene");if(scene)scene.addEventListener("click",e=>{if(!e.target.closest(".a-hook"))return;if(!H||!H.on)return;hEntry=true;hOpen()});
-/* le logo, tapé 5 fois très vite */
-let taps=[];document.querySelector("header .logo").addEventListener("click",()=>{const t=Date.now();taps=taps.filter(x=>t-x<2500);taps.push(t);
-  if(taps.length>=5&&H&&H.me&&H.me.step===H.me.total-1){taps=[];mkToast("Psst… le mot final est "+String.fromCharCode(...[70,82,70,82,87,76,72,85].map(c=>c-3)))}});
 hLoad();setInterval(()=>{if(!document.hidden)hLoad()},60000);
 window.huntRefresh=hLoad;
 }
