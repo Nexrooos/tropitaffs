@@ -22,7 +22,8 @@
 [hidden]{display:none!important}
 /* ===== Couche « pro » : nuit, profondeur, cartes 3D, reflets, ripple, panier ===== */
 .scene .a-night{opacity:.55;mix-blend-mode:multiply}.scene .a-lit{opacity:.9}.scene .a-glow{opacity:.16;filter:blur(2px)}.scene .a-lamp{opacity:.18;filter:blur(3px)}
-.scene .a-fly{opacity:0}
+.scene .a-fly{opacity:0}.scene .a-neon{filter:drop-shadow(0 0 4px #ff5fd2) drop-shadow(0 0 10px #ff2fb8)}.scene [data-hunt]{cursor:pointer}.scene .a-night,.scene .a-lit,.scene .a-glow,.scene .a-lamp,.scene .a-fly,.scene .a-cloud,.scene .a-dust,.scene .a-spark,.scene .a-neon{pointer-events:none}.scene .a-hook{pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){.scene .a-glint{animation:glint 2.8s steps(1) infinite}@keyframes glint{0%,70%{opacity:0}72%,80%{opacity:1}82%,100%{opacity:0}}.scene .a-neon{animation:neon 6s steps(1) infinite}@keyframes neon{0%,92%{opacity:1}93%{opacity:.3}95%{opacity:1}96%{opacity:.4}97%,100%{opacity:1}}}
 .tilt.tilt.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.75,.25,1)}
 .tilt.tilt.hot{transition:transform .08s linear}
 .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%)}
@@ -170,7 +171,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-weight:700}
 nav{align-items:center}nav a{color:#fff;text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
 .hero{position:relative;min-height:clamp(480px,72vh,640px);background:#d8d4c8;color:#1b1f2a;overflow:hidden;border-bottom:6px solid #1b1f2a}
 .scene{position:absolute;inset:0;width:100%;height:100%;display:block;shape-rendering:crispEdges}
-.hero .wrap{position:relative;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+.hero .wrap{position:relative;padding:clamp(32px,6vw,80px) max(5vw,16px);pointer-events:none}.hero .wrap>*{pointer-events:auto}
 .dialog{max-width:540px;background:#fff;border:4px solid #1b1f2a;border-radius:6px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #3b6fd8,0 8px 0 rgba(0,0,0,.35);padding:26px 26px 22px;position:relative}
 .dialog .dlogo{display:block;width:min(260px,70%);height:auto;margin:-96px auto 4px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
 .hero .wrap{padding-top:clamp(96px,10vw,120px)!important}
@@ -313,6 +314,21 @@ footer a{color:#ffcf7a}
 @media(max-width:860px){.order{grid-template-columns:minmax(0,1fr)}.recap{position:static}}
 @media(max-width:600px){nav{margin-left:0}.hero{min-height:640px}.dialog{padding:22px 18px 20px}}
 @media(prefers-reduced-motion:no-preference){.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+
+/* ===== Jeu de piste ===== */
+#huntPill{position:fixed;left:16px;bottom:16px;z-index:55;display:block;background:#1b1f2a;color:#ffe27a;border:2px solid #f2b705;border-radius:999px;padding:9px 15px;font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+#huntPill b{color:#fff}#huntPill[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){#huntPill{animation:hpulse 2.6s ease-in-out infinite}@keyframes hpulse{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.3),0 0 0 0 rgba(242,183,5,.5)}50%{box-shadow:0 6px 22px rgba(0,0,0,.3),0 0 0 10px rgba(242,183,5,0)}}}
+#hunt{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,14,26,.62);padding:16px}#hunt[hidden]{display:none}
+#hunt .hb{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff8e6;color:#2a2116;border:4px solid #6b4a1f;border-radius:14px;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45);background-image:radial-gradient(circle at 12% 10%,rgba(160,110,40,.10),transparent 40%),radial-gradient(circle at 90% 85%,rgba(160,110,40,.12),transparent 45%)}
+#hunt h2{font-family:"Press Start 2P",monospace;font-size:15px;line-height:1.5;margin:0 30px 10px 0;color:#6b4a1f}
+#hunt .hx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;cursor:pointer;color:#6b4a1f}
+#hunt .clue{background:#fff;border:2px dashed #b08040;border-radius:10px;padding:14px;margin:12px 0;font-size:16px;line-height:1.5}
+#hunt .dots{display:flex;gap:6px;margin:8px 0}#hunt .dots i{flex:1;height:8px;border-radius:4px;background:#e2d3b0}#hunt .dots i.on{background:#f2b705}
+#hunt form{display:flex;gap:8px;flex-wrap:wrap}#hunt input{flex:1;min-width:160px;padding:10px 12px;border:2px solid #b08040;border-radius:10px;font:inherit;background:#fff;color:#2a2116}
+#hunt .hmsg{min-height:22px;margin-top:8px;font-weight:700}#hunt .hmsg.ok{color:#1f8a4c}#hunt .hmsg.err{color:#c0281f}
+#hunt .board{margin-top:14px;font-size:14px}#hunt .board li{display:flex;justify-content:space-between;border-bottom:1px solid #e2d3b0;padding:4px 0}
+#hunt .shake{animation:hshake .35s}@keyframes hshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
@@ -404,6 +420,7 @@ const SH=["oooooooooo","orrrrrrrro","orrrrrrrro","oRRRRRRRRo","owwwwwwwwo","owww
 /* crochet de la grue (animé : il va et vient le long de la flèche) */
 const before=o;o="";
 box(199,13,9,3,"#606870");R(203,16,1,19,"#303030");box(200,34,7,2,"#606870");spr(SH,shp,199,37);
+o+=`<rect class="a-glint" x="206" y="39" width="2" height="2" fill="#fff6b0"/><rect x="196" y="12" width="16" height="36" fill="transparent" data-hunt="1"/>`;
 const HOOK=o;o=before;
 /* shulkers posés */
 [[244,88],[255,88],[249,79]].forEach(([x,y])=>spr(SH,shp,x,y));
@@ -426,7 +443,8 @@ const hr=new Date().getHours();if(hr>=20||hr<7){fx+=`<rect class="a-night" x="0"
   WINS.forEach(([x,y,w,h],i)=>{if(i%3===2)return;fx+=`<rect class="a-lit" x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd76a" style="animation-delay:${-(i*1.7)%9}s"/><rect class="a-glow" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="#ffcf5a"/>`});
   [[150,104],[214,104],[60,108],[110,108],[250,108]].forEach(([x,y])=>fx+=`<circle class="a-lamp" cx="${x}" cy="${y}" r="9" fill="#ffd98a"/>`);
   for(let i=0;i<10;i++)fx+=`<rect class="a-fly" x="${(i*61+23)%290}" y="${20+(i*29)%90}" width="1" height="1" fill="#e9ff9a" style="animation-delay:${-i*.9}s"/>`}
-S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="16" fill="#c03028">TT</text>`;
+let neon="";if(hr>=20||hr<7){const w=String.fromCharCode(...[80,76,81,88,76,87].map(c=>c-3));neon=`<text class="a-neon" x="808" y="226" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="14" fill="#ff5fd2">${w}</text>`}
+S.innerHTML=`<g transform="scale(4)">${o}${fx}</g>${neon}<text x="896" y="414" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="16" fill="#c03028">TT</text>`;
 }
 </script>
 
@@ -511,6 +529,8 @@ S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anc
   <div class="team" id="team"></div>
 </div></section>
 
+<button type="button" id="huntPill" hidden>🗺️ Jeu de piste · <b>5 000 $</b> à gagner</button>
+<div id="hunt" hidden role="dialog" aria-modal="true" aria-labelledby="huntT"><div class="hb" id="huntBox"></div></div>
 <footer class="band"><div class="wrap">TropiTaffs, service de joueurs sur le serveur Tropimon. Site non officiel, non affilié à Nintendo, The Pokémon Company ni Mojang.</div></footer>
 
 <script src="price.js"></script>
@@ -1202,7 +1222,55 @@ new IntersectionObserver(es=>{cbSeen=es[0].isIntersecting;cartBar()}).observe($(
     function draw(){if(!vis)return;ctx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v/H*2;p.a+=.02;if(p.y<0){p.y=1;p.x=Math.random()}const x=p.x*W+Math.sin(p.a)*12,y=p.y*H,al=.35+.35*Math.sin(p.a*2);
       ctx.fillStyle=`rgba(255,214,110,${al})`;ctx.fillRect(x,y,p.r*2,p.r*2)}requestAnimationFrame(draw)}}
 })();
-handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad()});
+handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad();window.huntRefresh&&huntRefresh()});
+/* ===== Jeu de piste ===== */
+{
+let H=null,hEntry=false,hBusy=false;
+async function hCall(payload){const r=await fetch("/api/hunt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});if(r.status===401&&user&&payload.action!=="state")sessionExpired();const d=await r.json().catch(()=>({error:"Réponse invalide du serveur."}));if(!r.ok)throw new Error(d.error||"Erreur");return d}
+const pill=$("huntPill"),wrap=$("hunt"),box=$("huntBox");
+async function hLoad(){try{H=await hCall({action:"state"})}catch{H=null}
+  pill.hidden=!H||!(H.on||H.winner&&Date.now()-H.winner.at<3*864e5)||(!H.total);
+  if(H&&H.winner)pill.innerHTML=`🏆 Trésor trouvé par <b>${esc(H.winner.mc)}</b>`;
+  if(!wrap.hidden)hRender()}
+function dots(n,t){let h="";for(let i=0;i<t;i++)h+=`<i class="${i<n?"on":""}"></i>`;return `<div class="dots" aria-label="Énigme ${Math.min(n+1,t)} sur ${t}">${h}</div>`}
+function hRender(msg,cls){
+  if(!H){box.innerHTML=`<button class="hx" data-hx aria-label="Fermer">×</button><h2 id="huntT">Jeu de piste</h2><p>Chargement…</p>`;return}
+  const prize=fmt(H.prize),me=H.me;let b="";
+  if(H.winner&&!(me&&me.done)) b=`<div class="clue">🏆 Le trésor a été trouvé par <b>${esc(H.winner.mc)}</b>. Bravo à lui ! Reste connecté, d'autres chasses arriveront.</div>`;
+  else if(me&&me.done) b=H.winner&&H.winner.mc!==me.mc?`<div class="clue">Tu as tout résolu, mais <b>${esc(H.winner.mc)}</b> a été plus rapide. Bien joué quand même !</div>`:`<div class="clue">🎉 <b>Tu as trouvé le trésor !</b> Nexro va te contacter sur Discord pour te donner tes ${prize}.</div>`;
+  else if(H.isAdmin) b=`<div class="clue">Tu fais partie de l'équipe, tu ne peux pas participer. Voici l'avancée des joueurs.</div>`;
+  else if(!user) b=`<p>Un trésor de <b>${prize}</b> est caché sur ce site. Le premier qui résout toutes les énigmes le remporte.</p><div class="clue"><b>Premier indice :</b> sur le chantier de l'accueil, la grue transporte bien plus qu'une shulker. Attrape ce qui pend au bout de son câble.</div><button class="btn" data-hlogin style="width:100%">Connecte-toi avec Discord pour jouer</button>`;
+  else if(!me&&!hEntry) b=`<p>Un trésor de <b>${prize}</b> est caché sur ce site. Le premier qui résout toutes les énigmes le remporte.</p><div class="clue"><b>Premier indice :</b> sur le chantier de l'accueil, la grue transporte bien plus qu'une shulker. Attrape ce qui pend au bout de son câble.</div><p class="note">${H.players} joueur${H.players>1?"s":""} déjà dans la course.</p>`;
+  else if(!me) b=`<div class="clue">✨ <b>Bien vu, tu as trouvé l'entrée !</b> Indique ton pseudo Tropimon pour qu'on puisse te payer si tu gagnes.</div><form data-hstart><input name="mc" maxlength="16" placeholder="Pseudo en jeu" value="${esc(($("mkMc")&&$("mkMc").value)||($("mc")&&$("mc").value)||"")}" required><button class="btn red">Commencer</button></form>`;
+  else b=`${dots(me.step,me.total)}<div class="clue"><b>Énigme ${me.step+1} sur ${me.total}</b><br>${esc(me.clue)}</div><form data-hans><input name="a" maxlength="80" placeholder="Ta réponse" autocomplete="off" required><button class="btn red">Valider</button></form><p class="note">Majuscules et accents ne comptent pas. Une réponse toutes les 3 secondes.</p>`;
+  let board="";
+  if(H.isAdmin&&H.board)board=`<div class="board"><b>Joueurs (${H.board.length})</b><ul style="list-style:none;padding:0;margin:6px 0 0">${H.board.map(p=>`<li><span>${esc(p.mc)} <span class="note">@${esc(p.name)}</span></span><b>${p.step}/${H.total}</b></li>`).join("")||"<li>Personne pour l'instant.</li>"}</ul></div>`;
+  box.innerHTML=`<button class="hx" data-hx aria-label="Fermer">×</button><h2 id="huntT">🗺️ Jeu de piste</h2>${b}<div class="hmsg ${cls||""}" role="status">${msg||""}</div>${board}`;
+  const i=box.querySelector("form input");if(i)setTimeout(()=>i.focus(),30);
+}
+function hOpen(){wrap.hidden=false;hRender();hLoad()}
+function hClose(){wrap.hidden=true}
+pill.onclick=hOpen;
+wrap.addEventListener("click",e=>{if(e.target===wrap||e.target.closest("[data-hx]"))hClose();if(e.target.closest("[data-hlogin]"))login()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!wrap.hidden)hClose()});
+wrap.addEventListener("submit",async e=>{e.preventDefault();if(hBusy)return;const f=e.target;hBusy=true;
+  try{
+    if(f.matches("[data-hstart]")){const d=await hCall({action:"start",mc:f.mc.value});H.me=d.me;hRender("C'est parti ! Bonne chance.","ok")}
+    else{const d=await hCall({action:"answer",answer:f.a.value});H.me=d.me;
+      if(d.won){hRender();mkToast("🏆 Tu as trouvé le trésor !");hLoad()}
+      else if(d.late){hLoad()}
+      else if(d.right)hRender("✅ Bonne réponse ! Énigme suivante :","ok");
+      else{hRender("❌ Ce n'est pas ça, cherche encore.","err");box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake")}}
+  }catch(err){hRender(esc(err.message),"err")}finally{hBusy=false}});
+/* l'entrée : le crochet de la grue */
+const scene=$("scene");if(scene)scene.addEventListener("click",e=>{if(!e.target.closest(".a-hook"))return;if(!H||!H.on)return;hEntry=true;hOpen()});
+/* le logo, tapé 5 fois très vite */
+let taps=[];document.querySelector("header .logo").addEventListener("click",()=>{const t=Date.now();taps=taps.filter(x=>t-x<2500);taps.push(t);
+  if(taps.length>=5&&H&&H.me&&H.me.step===H.me.total-1){taps=[];mkToast("Psst… le mot final est "+String.fromCharCode(...[70,82,70,82,87,76,72,85].map(c=>c-3)))}});
+hLoad();setInterval(()=>{if(!document.hidden)hLoad()},60000);
+window.huntRefresh=hLoad;
+}
+
 }
 </script>
 </body>
