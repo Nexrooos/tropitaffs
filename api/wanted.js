@@ -156,6 +156,22 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, id: w.id });
     }
 
+    // ---------- Équipe : annuler à la place du joueur (annulé hors du site) et prévenir le salon ----------
+    if (action === "cancelfor") {
+      if (!isAdmin) return res.status(403).json({ error: "Réservé à l'équipe TropiTaffs." });
+      const ids = (Array.isArray(body.ids) ? body.ids : [body.id]).map((x) => str(x, 20)).filter(Boolean).slice(0, 20);
+      const all = await loadAll();
+      const ws = all.filter((x) => ids.includes(x.id) && x.status !== "sold");
+      if (!ws.length) return res.status(404).json({ error: "Demande introuvable." });
+      const hunters = [...new Set(ws.map((w) => w.hunterId).filter(Boolean))];
+      for (const w of ws) { w.status = "removed"; w.updated = Date.now(); await save(w); }
+      const lines = ws.map((w) => `**${label(w)}** (${fmt(w.price)})`);
+      if (hook) await notify(hook, { ...(hunters.length ? { content: hunters.map((h) => `<@${h}>`).join(" "), allowed_mentions: { parse: [], users: hunters } } : { allowed_mentions: { parse: [] } }),
+        embeds: [{ title: ws.length > 1 ? "❌ Demandes annulées par le joueur" : "❌ Demande annulée par le joueur", color: 0x7a7f8c,
+          description: `${ws[0].mc} a annulé ${ws.length > 1 ? "ses demandes" : "sa demande"} : ${lines.join(", ")}.${hunters.length ? " Tu peux arrêter la chasse." : ""}` }] });
+      return res.status(200).json({ ok: true, n: ws.length });
+    }
+
     // ---------- Équipe ----------
     if (["list", "take", "release", "sold", "reopen", "remove"].includes(action)) {
       if (!isAdmin) return res.status(403).json({ error: "Réservé à l'équipe TropiTaffs." });
