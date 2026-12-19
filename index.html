@@ -344,13 +344,57 @@ body.xmas .logo::after{content:"";position:absolute;left:30px;top:-6px;width:30p
   background:radial-gradient(circle 5px at 25px 6px,#fff 96%,transparent),linear-gradient(#fff,#fff) 0 17px/30px 7px no-repeat,conic-gradient(from 200deg at 22px 4px,#d42020 0 70deg,transparent 70deg) 0 0/30px 17px no-repeat;border-radius:4px}
 #xsnow{position:fixed;inset:0;pointer-events:none;z-index:4}
 @media(max-width:600px){body.xmas>header{position:relative}}
+
+/* ===== Paris ===== */
+.paris{background:linear-gradient(180deg,#14281f,#1b1f2a);color:#eef3ea}.paris .lead{color:#bfd1c4}
+#betApp{display:grid;gap:22px}
+.bev{background:var(--card);color:var(--ink);border:3px solid #1b1f2a;border-radius:16px;padding:20px;box-shadow:0 8px 0 #000;display:grid;gap:14px}
+.bev .bh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.bev h3{margin:0;font-size:21px}
+.bst{font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.bst.open{background:#c8f0d4;color:#11602f}.bst.closed{background:#ffe1a8;color:#7a4b00}.bst.settled{background:#1b1f2a;color:#f2b705}.bst.cancelled{background:#f8c8c4;color:#8a1c14}
+.bpot{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;font-size:14px;color:var(--muted,#5b5f6a)}.bpot b{color:var(--ink);font-size:18px}
+.bch{display:grid;gap:8px}
+.bc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:2px solid #1b1f2a;border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;overflow:hidden;cursor:pointer}
+.bc[disabled]{cursor:default}
+.bc .bar{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,#2f9e55 18%,transparent);transition:width .5s ease;pointer-events:none}
+.bc>*:not(.bar){position:relative}
+.bc .bn{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc .bm{font-size:13px;font-weight:700;opacity:.75;white-space:nowrap}
+.bc .bo{font-family:"Press Start 2P",monospace;font-size:13px;min-width:64px;text-align:right;color:#11602f}
+.bc .bn{grid-area:n}.bc .bm{grid-area:m}.bc .bo{grid-area:o}.bc{grid-template-areas:"n m o"}
+@media(max-width:560px){.bc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n o" "m o";row-gap:2px}.bc .bm{font-size:12px}}
+.bc.sel{border-color:#2f9e55;box-shadow:0 0 0 3px #2f9e5555}
+.bc.win{border-color:#f2b705;background:#fff6d6}.bc.lose{opacity:.55}
+.bform{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--bg);border:2px dashed #1b1f2a55}
+.bform .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.bform label{flex:1;min-width:150px;display:grid;gap:4px;font-weight:700;font-size:14px}
+.bform input{padding:10px 12px;border:2px solid #1b1f2a;border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+.bgain{font-weight:900;color:#11602f}
+.bwin{font-size:14px}.bwin li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.badm{border-top:3px dashed #1b1f2a33;padding-top:12px;display:grid;gap:10px}
+.badm .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badm button,.bnew button{min-height:38px;padding:6px 12px;border-radius:8px;border:2px solid #1b1f2a;font:900 14px Nunito,sans-serif;cursor:pointer;background:var(--card);color:var(--ink)}
+.badm select{padding:8px;border-radius:8px;border:2px solid #1b1f2a;font:inherit}
+.badm table{width:100%;border-collapse:collapse;font-size:14px}.badm td,.badm th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.bnew{background:#ffffff10;border:2px solid #ffffff30;border-radius:14px;padding:16px;display:grid;gap:10px;color:#eef3ea}
+.bnew input,.bnew textarea{padding:10px 12px;border:2px solid #1b1f2a;border-radius:10px;font:inherit;width:100%;box-sizing:border-box}
+.bnew h3{margin:0}
+
+.bhead{width:28px;height:28px;border-radius:5px;vertical-align:middle;margin-right:10px;image-rendering:pixelated;border:2px solid #1b1f2a}
+.bvs{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,5vw,60px);padding:14px 0 4px;background:radial-gradient(ellipse at 50% 100%,#2f9e5522,transparent 70%);border-radius:12px}
+.bvs figure{margin:0;display:grid;justify-items:center;gap:8px;transition:transform .3s,opacity .3s}
+.bvs img{height:clamp(110px,22vw,160px);width:auto;image-rendering:pixelated;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+.bvs figcaption{font-weight:900;font-size:17px;text-align:center;display:grid}.bvs figcaption small{font-family:"Press Start 2P",monospace;font-size:12px;color:#11602f;margin-top:4px}
+.bvs .vs{font-family:"Press Start 2P",monospace;font-size:clamp(18px,4vw,28px);color:#c0281f;align-self:center;text-shadow:3px 3px 0 #1b1f2a22}
+.bvs .w{transform:scale(1.06)}.bvs .l{opacity:.45;filter:grayscale(1)}
+@media (prefers-reduced-motion:no-preference){.bvs figure:first-child img{animation:bob 2.4s ease-in-out infinite}.bvs figure:last-child img{animation:bob 2.4s ease-in-out -1.2s infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 </style>
 </head>
 <body>
 <div id="scrollbar" aria-hidden="true"></div>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo-sm.png" alt="TropiTaffs" width="96" height="57"></a>
-  <nav><a href="#services">Services</a><a href="#commande">Commander</a><a href="#pokemon">Pokémon</a><a href="#marche">Marché</a><a href="#pkMine" id="navMine" class="navmine" hidden>Mes demandes</a><a href="#loterie">Loterie</a><a href="#infos">Infos</a><a href="#contact">Contact</a><span id="me"></span><button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Couper le son">🔊</button></nav>
+  <nav><a href="#services">Services</a><a href="#commande">Commander</a><a href="#pokemon">Pokémon</a><a href="#marche">Marché</a><a href="#pkMine" id="navMine" class="navmine" hidden>Mes demandes</a><a href="#loterie">Loterie</a><a href="#paris">Paris</a><a href="#infos">Infos</a><a href="#contact">Contact</a><span id="me"></span><button type="button" id="snd" class="snd" aria-pressed="true" aria-label="Couper le son">🔊</button></nav>
 </div></header>
 
 <section class="hero" id="top">
@@ -544,6 +588,12 @@ S.innerHTML=`<g transform="scale(4)">${o}${fx}</g><text x="896" y="414" text-anc
   <h2 class="px">Loterie TropiTaffs</h2>
   <p class="lead">Achète des tickets, la cagnotte grossit à chaque ticket. Un gagnant est tiré au sort à chaque tirage et remporte 90 % de la cagnotte. Pour la loterie, tout passe par <b>Nexro</b> (Nexro_ en jeu) : c'est à lui que tu paies tes tickets. <b>3 tickets maximum par personne</b> et par tirage, pour laisser sa chance à tout le monde.</p>
   <div id="lotApp" class="lotgrid"><p class="note">Chargement de la loterie…</p></div>
+</div></section>
+
+<section class="band paris" id="paris"><div class="wrap">
+  <h2 class="px">Paris sur les tournois</h2>
+  <p class="lead">Parie sur le joueur que tu vois gagner. Toutes les mises vont dans une cagnotte, et ceux qui ont misé sur le vainqueur se la partagent selon leur mise. <b>Les cotes bougent à chaque mise</b> : moins un joueur est soutenu, plus il rapporte. TropiTaffs garde 5 % de la cagnotte. Pour les paris, tout passe par <b>Nexro</b> (Nexro_ en jeu) : tu lui paies ta mise, et c'est lui qui te verse tes gains.</p>
+  <div id="betApp"><p class="note">Chargement des paris…</p></div>
 </div></section>
 
 <section class="band" id="infos"><div class="wrap">
@@ -1102,6 +1152,74 @@ async function lotLoad(){
   catch(e){$("lotApp").innerHTML=`<p class="note" style="color:#c9c2d8">${esc(e.message)}</p>`}
 }
 
+
+/* ===== Paris ===== */
+let BET=null,betSel={},betBusy=false;
+async function betCall(payload){
+  const r=await fetch("/api/bets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user&&user.token,...payload})});
+  const d=await r.json().catch(()=>({error:"Réponse invalide du serveur."}));
+  if(r.status===401&&payload.action!=="state"&&typeof sessionExpired==="function")sessionExpired();
+  if(!r.ok)throw new Error(d.error||"Erreur");return d}
+const odds=o=>o?"×"+o.toFixed(2).replace(".",","):"—";
+const BST={open:"Paris ouverts",closed:"Paris fermés",settled:"Terminé",cancelled:"Annulé"};
+function betGain(e,cid,amt){const c=e.choices.find(x=>x.id===cid);if(!c||!(amt>0))return 0;return Math.floor(amt*Math.max(1,(e.total+amt)*(1-BET.share)/(c.pool+amt)))}
+function betCard(e,msg){
+  const sel=betSel[e.id],open=e.status==="open",done=e.status==="settled";
+  const ch=e.choices.map(c=>{const pct=e.total?Math.round(c.pool/e.total*100):0,cls=done?(c.id===e.winner?"win":"lose"):(sel===c.id?"sel":"");
+    return `<button type="button" class="bc ${cls}" data-bc="${e.id}|${c.id}" ${open&&user?"":"disabled"} aria-pressed="${sel===c.id}"><span class="bar" style="width:${pct}%"></span><span class="bn">${c.skin?`<img class="bhead" src="https://mc-heads.net/avatar/${encodeURIComponent(c.skin)}/48" alt="" width="28" height="28" loading="lazy">`:""}${done&&c.id===e.winner?"🏆 ":""}${esc(c.name)}</span><span class="bm">${fmt(c.pool)} · ${c.bettors} parieur${c.bettors>1?"s":""}</span><span class="bo">${odds(c.odds)}</span></button>`}).join("");
+  let form="";
+  if(open&&user){const c=e.choices.find(x=>x.id===sel);
+    form=c?`<div class="bform"><div><b>Tu paries sur ${esc(c.name)}</b></div><div class="row"><label>Mise ($)<input type="number" min="1" step="1" inputmode="numeric" data-bamt="${e.id}" placeholder="Ex. 2000"></label><label>Pseudo Tropimon<input maxlength="16" data-bmc="${e.id}" value="${esc(($("mc")&&$("mc").value)||"")}" placeholder="Ex. Steve_42"></label><button class="btn red" type="button" data-bgo="${e.id}">Parier</button></div><div class="note" data-bg="${e.id}">Entre une mise pour voir ton gain si ${esc(c.name)} gagne.</div><p class="note" style="margin:0">Après avoir parié, <b>paie ta mise en jeu à Nexro</b> (Nexro_). Ton pari compte dès que le paiement est validé. La cote affichée bouge jusqu'à la fermeture des paris : ton gain final dépend de la cote au moment du résultat.</p></div>`
+      :`<p class="note" style="margin:0">Clique sur un joueur pour parier sur lui.</p>`}
+  else if(open&&!user)form=`<p class="note" style="margin:0">Connecte-toi avec Discord pour parier. <button class="linkbtn" type="button" data-blogin>Connexion</button></p>`;
+  const mine=e.mine&&e.mine.length?`<div><b>Mes paris</b><ul class="mine" style="margin-top:6px">${e.mine.map(b=>{const c=e.choices.find(x=>x.id===b.choice);
+    const st=b.status==="pending"?`<span class="st pending">Paiement à valider</span>`:b.status==="refused"?`<span class="st refused">Refusé</span>`:b.payout==null?`<span class="st paid">Validé ✅</span>`:b.payout>0?`<span class="st paid">${e.status==="cancelled"||e.winner&&b.choice!==e.winner?"Remboursé":"Gagné"} ${fmt(b.payout)}${b.paidOut?" ✅":""}</span>`:`<span class="st refused">Perdu</span>`;
+    return `<li><span>${fmt(b.amount)} sur ${esc(c?c.name:"?")}</span>${st}</li>`}).join("")}</ul></div>`:"";
+  const wins=(done||e.status==="cancelled")&&e.payouts&&e.payouts.length?`<details><summary><b>${e.status==="cancelled"?"Remboursements":"Gagnants"} (${e.payouts.length})</b></summary><ul class="bwin" style="list-style:none;padding:0;margin:6px 0 0">${e.payouts.sort((a,b)=>b.payout-a.payout).map(p=>`<li><span>${esc(p.mc)}</span><span>${fmt(p.amount)} → <b>${fmt(p.payout)}</b></span></li>`).join("")}</ul></details>`:"";
+  let adm="";
+  if(BET.isAdmin){const pend=e.bets.filter(b=>b.status==="pending"),paid=e.bets.filter(b=>b.status==="paid"),cn=id=>{const c=e.choices.find(x=>x.id===id);return c?esc(c.name):"?"};
+    adm=`<div class="badm"><b>Gestion (visible seulement par toi)${e.hidden?" · masqué du public":""}</b>
+    ${(()=>{const all=[...e.bets].sort((x,y)=>({pending:0,paid:1,refused:2}[x.status]-{pending:0,paid:1,refused:2}[y.status])||x.at-y.at),tp=paid.reduce((t,b)=>t+b.amount,0),tw=pend.reduce((t,b)=>t+b.amount,0);
+      return all.length?`<div><b>Liste des mises (${all.length})</b> <span class="note">· encaissé ${fmt(tp)}${tw?` · en attente ${fmt(tw)}`:""}</span></div><div style="overflow-x:auto"><table><thead><tr><th>Pseudo</th><th>Discord</th><th>Sur</th><th>Mise</th><th>Quand</th><th></th></tr></thead><tbody>${all.map(b=>`<tr${b.status==="refused"?' style="opacity:.5"':""}><td><b>${esc(b.mc)}</b></td><td>@${esc(b.name)}</td><td>${cn(b.choice)}</td><td><b>${fmt(b.amount)}</b></td><td>${new Date(b.at).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td style="white-space:nowrap">${b.status==="pending"&&(e.status==="open"||e.status==="closed")?`<button type="button" data-ba="validate|${e.id}|${b.id}" style="background:#c8f0d4">Payé</button> <button type="button" data-ba="refuse|${e.id}|${b.id}" style="background:#f8c8c4">Refuser</button>`:`<span class="st ${b.status}">${{pending:"Non payé",paid:"Payé ✅",refused:"Refusé"}[b.status]}</span>`}</td></tr>`).join("")}</tbody></table></div>`:`<span class="note">Personne n'a encore parié.</span>`})()}
+    ${(done||e.status==="cancelled")?(()=>{const pw=paid.filter(b=>b.payout>0);return pw.length?`<div style="overflow-x:auto"><table><thead><tr><th>À payer</th><th>Pseudo</th><th>Montant</th><th></th></tr></thead><tbody>${pw.map(b=>`<tr><td>@${esc(b.name)}</td><td>${esc(b.mc)}</td><td><b>${fmt(b.payout)}</b></td><td><button type="button" data-ba="paidout|${e.id}|${b.id}" style="background:${b.paidOut?"#c8f0d4":"#ffe1a8"}">${b.paidOut?"Payé ✅":"Marquer payé"}</button></td></tr>`).join("")}</tbody></table></div><span class="note">TropiTaffs garde ${fmt(e.total-pw.reduce((s,b)=>s+b.payout,0))}.</span>`:""})():""}
+    <div class="acts">${e.status==="open"?`<button type="button" data-ba="close|${e.id}">Fermer les paris</button>`:""}${e.status==="closed"?`<button type="button" data-ba="reopen|${e.id}">Rouvrir les paris</button>`:""}
+    ${e.status==="open"||e.status==="closed"?`<select data-bwsel="${e.id}"><option value="">Gagnant…</option>${e.choices.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><button type="button" data-barm="settle|${e.id}" style="background:#f2b705">Valider le résultat</button><button type="button" data-barm="cancel|${e.id}" style="background:#f8c8c4">Annuler et rembourser</button>`:""}
+    <button type="button" data-ba="hide|${e.id}">${e.hidden?"Remontrer":"Masquer"}</button></div>
+    </div>`}
+  return `<article class="bev rv in" data-bev="${e.id}"><div class="bh"><h3>${esc(e.title)}</h3><span class="bst ${e.status}">${BST[e.status]}</span></div>
+    ${e.desc?`<p style="margin:0">${esc(e.desc)}</p>`:""}
+    <div class="bpot"><span>Cagnotte <b>${fmt(e.total)}</b></span><span>Parieurs <b>${e.bettors}</b></span>${done?`<span>Redistribué <b>${fmt(Math.round(e.total*(1-BET.share)))}</b></span>`:""}</div>
+    ${e.choices.length===2&&e.choices.every(c=>c.skin)?`<div class="bvs">${e.choices.map((c,i)=>`${i?`<span class="vs">VS</span>`:""}<figure class="${done?(c.id===e.winner?"w":"l"):""}"><img src="https://mc-heads.net/body/${encodeURIComponent(c.skin)}/${i?"left/":""}160" alt="Skin de ${esc(c.name)}" height="160" loading="lazy"><figcaption>${done&&c.id===e.winner?"🏆 ":""}${esc(c.name)}<small>${odds(c.odds)}</small></figcaption></figure>`).join("")}</div>`:""}
+    <div class="bch">${ch}</div>${form}${mine}${wins}${adm}
+    <div class="msg ${msg&&msg.ev===e.id?"show "+msg.k:""}" role="status">${msg&&msg.ev===e.id?esc(msg.t):""}</div></article>`;
+}
+function betRender(msg){
+  if(!BET)return;const app=$("betApp");
+  const nw=BET.isAdmin?`<div class="bnew"><h3>Nouveau pari (visible seulement par toi)</h3><input id="bnT" maxlength="80" placeholder="Titre, ex. Finale du tournoi 6V6 du 22 décembre"><input id="bnD" maxlength="300" placeholder="Infos (facultatif) : format, heure du match…"><textarea id="bnC" rows="4" placeholder="Un joueur par ligne, avec son pseudo Minecraft pour afficher son skin.&#10;Ex. Sh1ntu&#10;ou : Le Champion | Atsupitsu"></textarea><div><button type="button" id="bnGo" style="background:#f2b705">Créer et annoncer sur Discord</button></div><div class="msg ${msg&&msg.ev==="new"?"show "+msg.k:""}">${msg&&msg.ev==="new"?esc(msg.t):""}</div></div>`:"";
+  app.innerHTML=nw+(BET.events.length?BET.events.map(e=>betCard(e,msg)).join(""):`<p class="note" style="color:#bfd1c4">Aucun pari en cours pour l'instant. Les prochains matchs de tournoi apparaîtront ici.</p>`);
+}
+async function betLoad(msg){try{BET=await betCall({action:"state"});betRender(msg)}catch(e){$("betApp").innerHTML=`<p class="note" style="color:#bfd1c4">${esc(e.message)}</p>`}}
+async function betDo(payload,ev,okText){if(betBusy)return;betBusy=true;try{BET=await betCall(payload);sfx("add");betRender(okText?{ev,k:"ok",t:okText}:null)}catch(err){sfx("err");betRender({ev,k:"err",t:err.message})}finally{betBusy=false}}
+$("betApp").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.bc){const[ev,c]=t.dataset.bc.split("|");betSel[ev]=betSel[ev]===c?null:c;sfx("tab");betRender();const i=document.querySelector(`[data-bamt="${ev}"]`);if(i)i.focus({preventScroll:true});return}
+  if(t.dataset.blogin!==undefined)return login();
+  if(t.dataset.bgo){const ev=t.dataset.bgo,amt=Math.floor(+document.querySelector(`[data-bamt="${ev}"]`).value),mc=document.querySelector(`[data-bmc="${ev}"]`).value.trim();
+    if(!(amt>=1)){sfx("err");return betRender({ev,k:"err",t:"Entre une mise valide."})}
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(mc)){sfx("err");return betRender({ev,k:"err",t:"Pseudo Tropimon invalide (3 à 16 caractères : lettres, chiffres, _)."})}
+    store.set("tt_mc",mc);const c=betSel[ev];betSel[ev]=null;
+    return betDo({action:"bet",ev,choice:c,amount:amt,mc},ev,`Pari enregistré ! Paie ${fmt(amt)} en jeu à Nexro (Nexro_) pour le valider.`)}
+  if(t.dataset.ba){const[a,ev,id]=t.dataset.ba.split("|");return betDo({action:a,ev,id},ev)}
+  if(t.dataset.barm){const[a,ev]=t.dataset.barm.split("|");
+    if(a==="settle"&&!document.querySelector(`[data-bwsel="${ev}"]`).value){sfx("err");return betRender({ev,k:"err",t:"Choisis d'abord le gagnant dans la liste."})}
+    if(!t.dataset.armed){const keep=t.textContent;t.dataset.armed="1";t.textContent="Sûr ? Clique encore";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent=keep}},4000);return}
+    return betDo({action:a,ev,choice:a==="settle"?document.querySelector(`[data-bwsel="${ev}"]`).value:undefined},ev,a==="settle"?"Résultat validé et annoncé sur Discord. Paie les gagnants ci-dessous.":"Pari annulé, les mises sont à rembourser.")}
+  if(t.id==="bnGo"){const title=$("bnT").value.trim(),choices=$("bnC").value.split("\n").map(x=>x.trim()).filter(Boolean);
+    return betDo({action:"create",title,desc:$("bnD").value.trim(),choices},"new","Pari créé et annoncé sur Discord.")}
+});
+$("betApp").addEventListener("input",e=>{const i=e.target.closest("[data-bamt]");if(!i)return;const ev=i.dataset.bamt,E=BET.events.find(x=>x.id===ev),c=E&&E.choices.find(x=>x.id===betSel[ev]),out=document.querySelector(`[data-bg="${ev}"]`);
+  const amt=Math.floor(+i.value);if(!c||!out)return;out.innerHTML=amt>0?`Si ${esc(c.name)} gagne, tu touches environ <span class="bgain">${fmt(betGain(E,c.id,amt))}</span> (cote ${odds(Math.max(1,(E.total+amt)*(1-BET.share)/(c.pool+amt)))} avec ta mise).`:`Entre une mise pour voir ton gain si ${esc(c.name)} gagne.`});
+betLoad();setInterval(()=>{if(!document.hidden&&!betBusy&&!document.activeElement.closest("#betApp"))betLoad()},30000);
 $("mc").value=store.get("tt_mc")||"";
 $("mc").addEventListener("input",()=>store.set("tt_mc",$("mc").value));
 renderCatalog();renderRecap();
@@ -1259,7 +1377,7 @@ new IntersectionObserver(es=>{cbSeen=es[0].isIntersecting;cartBar()}).observe($(
     function draw(){if(!vis)return;ctx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v/H*2;p.a+=.02;if(p.y<0){p.y=1;p.x=Math.random()}const x=p.x*W+Math.sin(p.a)*12,y=p.y*H,al=.35+.35*Math.sin(p.a*2);
       ctx.fillStyle=`rgba(255,214,110,${al})`;ctx.fillRect(x,y,p.r*2,p.r*2)}requestAnimationFrame(draw)}}
 })();
-handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad();window.huntRefresh&&huntRefresh()});
+handleReturn().then(()=>{renderAuth();lotLoad();wLoad();mkLoad();typeof betLoad==="function"&&betLoad();window.huntRefresh&&huntRefresh()});
 /* ===== Jeu de piste ===== */
 {
 let H=null,hEntry=false,hBusy=false;
