@@ -388,6 +388,12 @@ body.xmas .logo::after{content:"";position:absolute;left:30px;top:-6px;width:30p
 .bvs .vs{font-family:"Press Start 2P",monospace;font-size:clamp(18px,4vw,28px);color:#c0281f;align-self:center;text-shadow:3px 3px 0 #1b1f2a22}
 .bvs .w{transform:scale(1.06)}.bvs .l{opacity:.45;filter:grayscale(1)}
 @media (prefers-reduced-motion:no-preference){.bvs figure:first-child img{animation:bob 2.4s ease-in-out infinite}.bvs figure:last-child img{animation:bob 2.4s ease-in-out -1.2s infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+
+.bvs figure[data-bc]{cursor:pointer;padding:8px 10px;border-radius:14px;border:3px solid transparent;transition:transform .2s,border-color .2s,background .2s}
+.bvs figure[data-bc]:hover,.bvs figure[data-bc]:focus-visible{transform:translateY(-4px);background:#2f9e5514;outline:none}
+.bvs figure.sel{border-color:#2f9e55;background:#2f9e551f}
+.bvs .bpick{margin-top:6px;justify-self:center;font-size:13px;font-weight:900;padding:4px 12px;border-radius:999px;background:#1b1f2a;color:#fff}
+.bvs figure.sel .bpick{background:#2f9e55}
 </style>
 </head>
 <body>
@@ -1190,7 +1196,7 @@ function betCard(e,msg){
   return `<article class="bev rv in" data-bev="${e.id}"><div class="bh"><h3>${esc(e.title)}</h3><span class="bst ${e.status}">${BST[e.status]}</span></div>
     ${e.desc?`<p style="margin:0">${esc(e.desc)}</p>`:""}
     <div class="bpot"><span>Cagnotte <b>${fmt(e.total)}</b></span><span>Parieurs <b>${e.bettors}</b></span>${e.seed&&!done?`<span title="TropiTaffs mise la même somme sur chaque joueur pour lancer les cotes">dont <b>${fmt(e.seed)}</b> de départ</span>`:""}${done?`<span>Redistribué <b>${fmt(Math.round(e.total*(1-BET.share)))}</b></span>`:""}</div>
-    ${e.choices.length===2&&e.choices.every(c=>c.skin)?`<div class="bvs">${e.choices.map((c,i)=>`${i?`<span class="vs">VS</span>`:""}<figure class="${done?(c.id===e.winner?"w":"l"):""}"><img src="https://mc-heads.net/body/${encodeURIComponent(c.skin)}/${i?"left/":""}160" alt="Skin de ${esc(c.name)}" height="160" loading="lazy"><figcaption>${done&&c.id===e.winner?"🏆 ":""}${esc(c.name)}<small>${odds(c.odds)}</small></figcaption></figure>`).join("")}</div>`:""}
+    ${e.choices.length===2&&e.choices.every(c=>c.skin)?`<div class="bvs">${e.choices.map((c,i)=>`${i?`<span class="vs">VS</span>`:""}<figure class="${done?(c.id===e.winner?"w":"l"):(sel===c.id?"sel":"")}"${open&&user?` data-bc="${e.id}|${c.id}" role="button" tabindex="0" aria-pressed="${sel===c.id}" aria-label="Parier sur ${esc(c.name)}"`:""}><img src="https://mc-heads.net/body/${encodeURIComponent(c.skin)}/${i?"left/":""}160" alt="Skin de ${esc(c.name)}" height="160" loading="lazy"><figcaption>${done&&c.id===e.winner?"🏆 ":""}${esc(c.name)}<small>${odds(c.odds)}</small>${open&&user?`<span class="bpick">${sel===c.id?"✓ Choisi":"Parier"}</span>`:""}</figcaption></figure>`).join("")}</div>`:""}
     <div class="bch">${ch}</div>${form}${mine}${wins}${adm}
     <div class="msg ${msg&&msg.ev===e.id?"show "+msg.k:""}" role="status">${msg&&msg.ev===e.id?esc(msg.t):""}</div></article>`;
 }
@@ -1201,8 +1207,9 @@ function betRender(msg){
 }
 async function betLoad(msg){try{BET=await betCall({action:"state"});betRender(msg)}catch(e){$("betApp").innerHTML=`<p class="note" style="color:#bfd1c4">${esc(e.message)}</p>`}}
 async function betDo(payload,ev,okText){if(betBusy)return;betBusy=true;try{BET=await betCall(payload);sfx("add");betRender(okText?{ev,k:"ok",t:okText}:null)}catch(err){sfx("err");betRender({ev,k:"err",t:err.message})}finally{betBusy=false}}
+$("betApp").addEventListener("keydown",e=>{const f=e.target.closest("figure[data-bc]");if(f&&(e.key==="Enter"||e.key===" ")){e.preventDefault();f.click()}});
 $("betApp").addEventListener("click",e=>{
-  const t=e.target.closest("button");if(!t)return;
+  const t=e.target.closest("button,figure[data-bc]");if(!t)return;
   if(t.dataset.bc){const[ev,c]=t.dataset.bc.split("|");betSel[ev]=betSel[ev]===c?null:c;sfx("tab");betRender();const i=document.querySelector(`[data-bamt="${ev}"]`);if(i)i.focus({preventScroll:true});return}
   if(t.dataset.blogin!==undefined)return login();
   if(t.dataset.bgo){const ev=t.dataset.bgo,amt=Math.floor(+document.querySelector(`[data-bamt="${ev}"]`).value),mc=document.querySelector(`[data-bmc="${ev}"]`).value.trim();
