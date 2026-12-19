@@ -53,7 +53,7 @@ function publicEvent(e, uid, admin) {
     seed: e.bets.filter((b) => b.uid === HOUSE && b.status === "paid").reduce((t, b) => t + b.amount, 0) };
   if (e.status === "settled" || e.status === "cancelled")
     o.payouts = e.bets.filter((b) => b.status === "paid" && b.payout > 0 && b.uid !== HOUSE).map((b) => ({ mc: b.mc, amount: b.amount, payout: b.payout }));
-  if (uid) o.mine = e.bets.filter((b) => b.uid === uid).map((b) => ({ id: b.id, choice: b.choice, amount: b.amount, status: b.status, payout: b.payout ?? null, paidOut: !!b.paidOut, at: b.at }));
+  if (uid) o.mine = e.bets.filter((b) => b.uid === uid).map((b) => ({ id: b.id, choice: b.choice, amount: b.amount, status: b.status, refunded: !!b.refunded, payout: b.payout ?? null, paidOut: !!b.paidOut, at: b.at }));
   if (admin) { o.bets = e.bets; o.hidden = !!e.hidden; }
   return o;
 }
@@ -144,6 +144,14 @@ module.exports = async (req, res) => {
     } else if (action === "seed") {
       if (e.status !== "open" && e.status !== "closed") return res.status(409).json({ error: "Ce match est terminé." });
       if (!addSeed(e, body.amount)) return res.status(400).json({ error: "Montant invalide." });
+    } else if (action === "void") {
+      // Annuler une mise déjà payée : elle sort de la cagnotte et Nexro rembourse le joueur
+      if (!b || b.status !== "paid" || b.uid === HOUSE) return res.status(404).json({ error: "Mise introuvable." });
+      if (e.status !== "open" && e.status !== "closed") return res.status(409).json({ error: "Ce match est terminé." });
+      b.status = "void"; b.refunded = false; b.by = user.id;
+    } else if (action === "refunded") {
+      if (!b || b.status !== "void") return res.status(404).json({ error: "Mise introuvable." });
+      b.refunded = !b.refunded;
     } else if (action === "close") {
       if (e.status === "open") e.status = "closed";
     } else if (action === "reopen") {
