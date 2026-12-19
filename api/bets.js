@@ -10,7 +10,15 @@ const SHARE = 0.05; // part gardée par TropiTaffs
 const BET_ADMINS = ["390924523765104642"]; // seul Nexro gère les paris (il encaisse et paie)
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const fmt = (n) => Math.round(n).toLocaleString("fr-FR").replace(/ | /g, " ") + " $";
+const HOUSE = "tropitaffs"; // mises de départ de TropiTaffs : elles lancent les cotes dès l'ouverture
 const rid = () => crypto.randomBytes(4).toString("hex");
+
+function addSeed(e, amount) {
+  const a = Math.floor(Number(amount));
+  if (!(a >= 1 && a <= 1e9)) return false;
+  for (const c of e.choices) e.bets.push({ id: rid(), uid: HOUSE, name: "TropiTaffs", mc: "TropiTaffs", choice: c.id, amount: a, status: "paid", at: Date.now(), seed: true });
+  return true;
+}
 
 async function announce(content, users = []) {
   const hook = (process.env.WEBHOOK_URL || "").trim();
@@ -33,7 +41,7 @@ function pools(e) {
   const choices = e.choices.map((c) => {
     const mine = paid.filter((b) => b.choice === c.id);
     const pool = mine.reduce((s, b) => s + b.amount, 0);
-    return { id: c.id, name: c.name, skin: c.skin || null, pool, bettors: new Set(mine.map((b) => b.uid)).size, odds: pool ? Math.max(1, (total * (1 - SHARE)) / pool) : null };
+    return { id: c.id, name: c.name, skin: c.skin || null, pool, bettors: new Set(mine.filter((b) => b.uid !== HOUSE).map((b) => b.uid)).size, odds: pool ? Math.max(1, (total * (1 - SHARE)) / pool) : null };
   });
   return { total, choices };
 }
@@ -41,9 +49,10 @@ function pools(e) {
 function publicEvent(e, uid, admin) {
   const p = pools(e);
   const o = { id: e.id, title: e.title, desc: e.desc, status: e.status, at: e.at, winner: e.winner || null, total: p.total, choices: p.choices,
-    bettors: new Set(e.bets.filter((b) => b.status === "paid").map((b) => b.uid)).size };
+    bettors: new Set(e.bets.filter((b) => b.status === "paid" && b.uid !== HOUSE).map((b) => b.uid)).size,
+    seed: e.bets.filter((b) => b.uid === HOUSE && b.status === "paid").reduce((t, b) => t + b.amount, 0) };
   if (e.status === "settled" || e.status === "cancelled")
-    o.payouts = e.bets.filter((b) => b.status === "paid" && b.payout > 0).map((b) => ({ mc: b.mc, amount: b.amount, payout: b.payout }));
+    o.payouts = e.bets.filter((b) => b.status === "paid" && b.payout > 0 && b.uid !== HOUSE).map((b) => ({ mc: b.mc, amount: b.amount, payout: b.payout }));
   if (uid) o.mine = e.bets.filter((b) => b.uid === uid).map((b) => ({ id: b.id, choice: b.choice, amount: b.amount, status: b.status, payout: b.payout ?? null, paidOut: !!b.paidOut, at: b.at }));
   if (admin) { o.bets = e.bets; o.hidden = !!e.hidden; }
   return o;
@@ -117,6 +126,7 @@ module.exports = async (req, res) => {
       if (uniq.length < 2) return res.status(400).json({ error: "Il faut au moins 2 joueurs." });
       if (uniq.length > 32) return res.status(400).json({ error: "32 joueurs maximum." });
       const e = { id: rid(), title, desc: str(body.desc, 300), status: "open", at: Date.now(), by: user.id, choices: parsed.map((c) => ({ id: rid(), name: c.name, skin: c.skin })), bets: [] };
+      if (body.seed) addSeed(e, body.seed);
       await save(e);
       if (body.announce !== false) await announce(`🎲 **Nouveau pari sur TropiTaffs : ${title}**\n${uniq.join(" · ")}\nLes cotes bougent selon les mises, à toi de jouer : https://tropitaffs.vercel.app/#paris`);
       return reply();
@@ -131,6 +141,9 @@ module.exports = async (req, res) => {
       if (e.status === "settled" || e.status === "cancelled") return res.status(409).json({ error: "Ce match est terminé." });
       b.status = action === "validate" ? "paid" : "refused";
       b.by = user.id;
+    } else if (action === "seed") {
+      if (e.status !== "open" && e.status !== "closed") return res.status(409).json({ error: "Ce match est terminé." });
+      if (!addSeed(e, body.amount)) return res.status(400).json({ error: "Montant invalide." });
     } else if (action === "close") {
       if (e.status === "open") e.status = "closed";
     } else if (action === "reopen") {
@@ -161,14 +174,14 @@ module.exports = async (req, res) => {
         } else {
           const ratio = Math.max(1, (total * (1 - SHARE)) / W); // jamais moins que la mise : si tout le monde a misé sur le gagnant, TropiTaffs ne prend rien
           for (const x of paid) x.payout = x.choice === w.id ? Math.floor(x.amount * ratio) : 0;
-          const winners = paid.filter((x) => x.payout > 0);
+          const winners = paid.filter((x) => x.payout > 0 && x.uid !== HOUSE);
           const lines = winners.sort((a, c) => c.payout - a.payout).slice(0, 15).map((x) => `<@${x.uid}> (${x.mc}) : ${fmt(x.amount)} → **${fmt(x.payout)}**`);
-          msg = `🏆 **${e.title} : ${w.name} gagne !** Cote finale ×${ratio.toFixed(2).replace(".", ",")}, cagnotte ${fmt(total)}.\n${lines.join("\n")}${winners.length > 15 ? `\n… et ${winners.length - 15} autres gagnants.` : ""}\nNexro va vous payer vos gains en jeu.`;
+          msg = !winners.length ? `🏆 **${e.title} : ${w.name} gagne !** Aucun joueur n'avait parié sur lui, la cagnotte de ${fmt(total)} revient à TropiTaffs.` : `🏆 **${e.title} : ${w.name} gagne !** Cote finale ×${ratio.toFixed(2).replace(".", ",")}, cagnotte ${fmt(total)}.\n${lines.join("\n")}${winners.length > 15 ? `\n… et ${winners.length - 15} autres gagnants.` : ""}\nNexro va vous payer vos gains en jeu.`;
         }
       }
       e.settledAt = Date.now();
       await save(e);
-      await announce(msg, [...new Set(paid.filter((x) => x.payout > 0).map((x) => x.uid))]);
+      await announce(msg, [...new Set(paid.filter((x) => x.payout > 0 && x.uid !== HOUSE).map((x) => x.uid))]);
       return reply();
     } else {
       return res.status(400).json({ error: "Action inconnue" });
