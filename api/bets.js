@@ -128,7 +128,7 @@ module.exports = async (req, res) => {
       const e = { id: rid(), title, desc: str(body.desc, 300), status: "open", at: Date.now(), by: user.id, choices: parsed.map((c) => ({ id: rid(), name: c.name, skin: c.skin })), bets: [] };
       if (body.seed) addSeed(e, body.seed);
       await save(e);
-      if (body.announce !== false) await announce(`🎲 **Nouveau pari sur TropiTaffs : ${title}**\n${uniq.join(" · ")}\nLes cotes bougent selon les mises, à toi de jouer : https://tropitaffs.vercel.app/#paris`);
+      if (body.announce !== false) await announce(`🎲 **Nouveau pari sur TropiTaffs : ${title}**\n${uniq.join(" · ")}\nLes cotes bougent selon les mises, à toi de jouer : https://tropitaffs.vercel.app/paris`);
       return reply();
     }
 

@@ -1,3 +1,12 @@
 {
-  "rewrites": [{ "source": "/noel/:slug", "destination": "/noel.html" }]
+  "rewrites": [
+    {
+      "source": "/noel/:slug",
+      "destination": "/noel.html"
+    },
+    {
+      "source": "/paris",
+      "destination": "/index.html"
+    }
+  ]
 }
