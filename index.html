@@ -403,6 +403,9 @@ html.pg-paris #paris{min-height:calc(100vh - 160px);padding-top:clamp(28px,5vw,5
 .pback{display:inline-flex;align-items:center;gap:6px;color:#bfd1c4;font-weight:900;text-decoration:none;margin-bottom:14px}.pback:hover{color:#fff}
 nav a.navparis{background:#1b1f2a;color:#f2b705!important;border-radius:999px;padding:4px 12px}
 html.pg-paris nav a.navparis{background:#f2b705;color:#1b1f2a!important}
+
+.btime{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 14px;border-radius:12px;background:#1b1f2a;color:#f3ecdf;font-weight:700;font-size:15px}
+.btime b{color:#f2b705;font-variant-numeric:tabular-nums}.btime small{opacity:.7}
 </style>
 </head>
 <body>
@@ -1178,6 +1181,10 @@ async function betCall(payload){
   const d=await r.json().catch(()=>({error:"Réponse invalide du serveur."}));
   if(r.status===401&&payload.action!=="state"&&typeof sessionExpired==="function")sessionExpired();
   if(!r.ok)throw new Error(d.error||"Erreur");return d}
+const dtl=t=>{if(!t)return"";const d=new Date(t),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+const hhmm=t=>{const d=new Date(t),today=new Date().toDateString()===d.toDateString();return (today?"":d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Paris"})+" à ")+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":","h")};
+function betTick(){let reload=false;document.querySelectorAll("[data-bcd]").forEach(el=>{let s=Math.floor((+el.dataset.bcd-Date.now())/1000);if(s<=0){el.textContent="0 s";reload=true;return}const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;el.textContent=(h?h+" h ":"")+String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s"});if(reload&&!betBusy){betLoad()}}
+setInterval(betTick,1000);
 const odds=o=>o?"×"+o.toFixed(2).replace(".",","):"—";
 const BST={open:"Paris ouverts",closed:"Paris fermés",settled:"Terminé",cancelled:"Annulé"};
 function betGain(e,cid,amt){const c=e.choices.find(x=>x.id===cid);if(!c||!(amt>0))return 0;return Math.floor(amt*Math.max(1,(e.total+amt)*(1-BET.share)/(c.pool+amt)))}
@@ -1203,18 +1210,21 @@ function betCard(e,msg){
     <div class="acts">${e.status==="open"?`<button type="button" data-ba="close|${e.id}">Fermer les paris</button>`:""}${e.status==="closed"?`<button type="button" data-ba="reopen|${e.id}">Rouvrir les paris</button>`:""}
     ${e.status==="open"||e.status==="closed"?`<select data-bwsel="${e.id}"><option value="">Gagnant…</option>${e.choices.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><button type="button" data-barm="settle|${e.id}" style="background:#f2b705">Valider le résultat</button><button type="button" data-barm="cancel|${e.id}" style="background:#f8c8c4">Annuler et rembourser</button>`:""}
     ${e.status==="open"||e.status==="closed"?`<span style="display:inline-flex;gap:6px;align-items:center"><input type="number" min="1" step="100" data-bseed="${e.id}" placeholder="Mise de départ" style="width:140px;padding:8px;border:2px solid #1b1f2a;border-radius:8px;font:inherit"><button type="button" data-bseedgo="${e.id}">Ajouter sur chaque joueur</button></span>`:""}
+    ${e.status==="open"||e.status==="closed"?`<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">Fin des paris <input type="datetime-local" data-bclose="${e.id}" value="${dtl(e.closeAt)}" style="padding:7px;border:2px solid #1b1f2a;border-radius:8px;font:inherit"> Match <input type="datetime-local" data-bstart="${e.id}" value="${dtl(e.startAt)}" style="padding:7px;border:2px solid #1b1f2a;border-radius:8px;font:inherit"><button type="button" data-bsched="${e.id}">Enregistrer les horaires</button></span>`:""}
     <button type="button" data-ba="hide|${e.id}">${e.hidden?"Remontrer":"Masquer"}</button></div>
     </div>`}
   return `<article class="bev rv in" data-bev="${e.id}"><div class="bh"><h3>${esc(e.title)}</h3><span class="bst ${e.status}">${BST[e.status]}</span></div>
     ${e.desc?`<p style="margin:0">${esc(e.desc)}</p>`:""}
     <div class="bpot"><span>Cagnotte <b>${fmt(e.total)}</b></span><span>Parieurs <b>${e.bettors}</b></span>${e.seed&&!done?`<span title="TropiTaffs mise la même somme sur chaque joueur pour lancer les cotes">dont <b>${fmt(e.seed)}</b> de départ</span>`:""}${done?`<span>Redistribué <b>${fmt(Math.round(e.total*(1-BET.share)))}</b></span>`:""}</div>
     ${e.choices.length===2&&e.choices.every(c=>c.skin)?`<div class="bvs">${e.choices.map((c,i)=>`${i?`<span class="vs">VS</span>`:""}<figure class="${done?(c.id===e.winner?"w":"l"):(sel===c.id?"sel":"")}"${open&&user?` data-bc="${e.id}|${c.id}" role="button" tabindex="0" aria-pressed="${sel===c.id}" aria-label="Parier sur ${esc(c.name)}"`:""}><img src="https://mc-heads.net/body/${encodeURIComponent(c.skin)}/${i?"left/":""}160" alt="Skin de ${esc(c.name)}" height="160" loading="lazy"><figcaption>${done&&c.id===e.winner?"🏆 ":""}${esc(c.name)}<small>${odds(c.odds)}</small>${open&&user?`<span class="bpick">${sel===c.id?"✓ Choisi":"Parier"}</span>`:""}</figcaption></figure>`).join("")}</div>`:""}
+    ${e.closeAt||e.startAt?`<div class="btime">${e.closeAt?`<span>⏳ ${open?`Fin des paris dans <b data-bcd="${e.closeAt}">…</b>`:`Paris fermés depuis ${hhmm(e.closeAt)}`} <small>(${hhmm(e.closeAt)})</small></span>`:""}${e.startAt?`<span>⚔️ Début du match : <b>${hhmm(e.startAt)}</b></span>`:""}</div>`:""}
     <div class="bch">${ch}</div>${form}${mine}${wins}${adm}
     <div class="msg ${msg&&msg.ev===e.id?"show "+msg.k:""}" role="status">${msg&&msg.ev===e.id?esc(msg.t):""}</div></article>`;
 }
 function betRender(msg){
   if(!BET)return;const app=$("betApp");
   const nw=BET.isAdmin?`<div class="bnew"><h3>Nouveau pari (visible seulement par toi)</h3><input id="bnT" maxlength="80" placeholder="Titre, ex. Finale du tournoi 6V6 du 22 décembre"><input id="bnD" maxlength="300" placeholder="Infos (facultatif) : format, heure du match…"><label style="display:grid;gap:4px;font-weight:700">Mise de départ de TropiTaffs sur chaque joueur ($), pour lancer les cotes dès l'ouverture<input id="bnS" type="number" min="0" step="100" value="1000"></label><textarea id="bnC" rows="4" placeholder="Un joueur par ligne, avec son pseudo Minecraft pour afficher son skin.&#10;Ex. Sh1ntu&#10;ou : Le Champion | Atsupitsu"></textarea><div><button type="button" id="bnGo" style="background:#f2b705">Créer et annoncer sur Discord</button></div><div class="msg ${msg&&msg.ev==="new"?"show "+msg.k:""}">${msg&&msg.ev==="new"?esc(msg.t):""}</div></div>`:"";
+  setTimeout(betTick,0);
   app.innerHTML=nw+(BET.events.length?BET.events.map(e=>betCard(e,msg)).join(""):`<p class="note" style="color:#bfd1c4">Aucun pari en cours pour l'instant. Les prochains matchs de tournoi apparaîtront ici.</p>`);
 }
 async function betLoad(msg){try{BET=await betCall({action:"state"});betRender(msg)}catch(e){$("betApp").innerHTML=`<p class="note" style="color:#bfd1c4">${esc(e.message)}</p>`}}
@@ -1230,6 +1240,7 @@ $("betApp").addEventListener("click",e=>{
     store.set("tt_mc",mc);const c=betSel[ev];betSel[ev]=null;
     return betDo({action:"bet",ev,choice:c,amount:amt,mc},ev,`Pari enregistré ! Paie ${fmt(amt)} en jeu à Nexro (Nexro_) pour le valider.`)}
   if(t.dataset.ba){const[a,ev,id]=t.dataset.ba.split("|");return betDo({action:a,ev,id},ev)}
+  if(t.dataset.bsched){const ev=t.dataset.bsched,c=document.querySelector(`[data-bclose="${ev}"]`).value,st=document.querySelector(`[data-bstart="${ev}"]`).value;return betDo({action:"schedule",ev,closeAt:c?new Date(c).getTime():0,startAt:st?new Date(st).getTime():0},ev,"Horaires enregistrés.")}
   if(t.dataset.bseedgo){const ev=t.dataset.bseedgo,v=Math.floor(+document.querySelector(`[data-bseed="${ev}"]`).value);if(!(v>=1)){sfx("err");return betRender({ev,k:"err",t:"Entre un montant de départ."})}return betDo({action:"seed",ev,amount:v},ev,`Mise de départ de ${fmt(v)} ajoutée sur chaque joueur.`)}
   if(t.dataset.barm){const[a,ev,bid]=t.dataset.barm.split("|");
     if(a==="settle"&&!document.querySelector(`[data-bwsel="${ev}"]`).value){sfx("err");return betRender({ev,k:"err",t:"Choisis d'abord le gagnant dans la liste."})}

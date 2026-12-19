@@ -35,6 +35,9 @@ const loadAll = async () => {
 const save = (e) => redis(["HSET", "bets", e.id, JSON.stringify(e)]);
 
 // Cagnotte, mises par joueur et cotes (seulement les mises validées)
+// Fermeture automatique des paris à l'heure prévue
+const eff = (e) => (e.status === "open" && e.closeAt && Date.now() >= e.closeAt ? "closed" : e.status);
+
 function pools(e) {
   const paid = e.bets.filter((b) => b.status === "paid");
   const total = paid.reduce((s, b) => s + b.amount, 0);
@@ -48,7 +51,7 @@ function pools(e) {
 
 function publicEvent(e, uid, admin) {
   const p = pools(e);
-  const o = { id: e.id, title: e.title, desc: e.desc, status: e.status, at: e.at, winner: e.winner || null, total: p.total, choices: p.choices,
+  const o = { id: e.id, title: e.title, desc: e.desc, status: eff(e), closeAt: e.closeAt || null, startAt: e.startAt || null, at: e.at, winner: e.winner || null, total: p.total, choices: p.choices,
     bettors: new Set(e.bets.filter((b) => b.status === "paid" && b.uid !== HOUSE).map((b) => b.uid)).size,
     seed: e.bets.filter((b) => b.uid === HOUSE && b.status === "paid").reduce((t, b) => t + b.amount, 0) };
   if (e.status === "settled" || e.status === "cancelled")
@@ -94,7 +97,7 @@ module.exports = async (req, res) => {
       if (BANNED.includes(user.id)) return res.status(403).json({ error: BAN_MSG });
       const e = JSON.parse((await redis(["HGET", "bets", str(body.ev, 20)])) || "null");
       if (!e || e.hidden) return res.status(404).json({ error: "Match introuvable." });
-      if (e.status !== "open") return res.status(409).json({ error: "Les paris sont fermés pour ce match." });
+      if (eff(e) !== "open") return res.status(409).json({ error: "Les paris sont fermés pour ce match." });
       const c = e.choices.find((x) => x.id === str(body.choice, 20));
       if (!c) return res.status(400).json({ error: "Choisis sur qui tu paries." });
       const amount = Math.floor(Number(body.amount));
@@ -125,7 +128,7 @@ module.exports = async (req, res) => {
       if (!title) return res.status(400).json({ error: "Donne un titre au match." });
       if (uniq.length < 2) return res.status(400).json({ error: "Il faut au moins 2 joueurs." });
       if (uniq.length > 32) return res.status(400).json({ error: "32 joueurs maximum." });
-      const e = { id: rid(), title, desc: str(body.desc, 300), status: "open", at: Date.now(), by: user.id, choices: parsed.map((c) => ({ id: rid(), name: c.name, skin: c.skin })), bets: [] };
+      const e = { id: rid(), title, desc: str(body.desc, 300), status: "open", at: Date.now(), closeAt: Math.floor(Number(body.closeAt)) || null, startAt: Math.floor(Number(body.startAt)) || null, by: user.id, choices: parsed.map((c) => ({ id: rid(), name: c.name, skin: c.skin })), bets: [] };
       if (body.seed) addSeed(e, body.seed);
       await save(e);
       if (body.announce !== false) await announce(`🎲 **Nouveau pari sur TropiTaffs : ${title}**\n${uniq.join(" · ")}\nLes cotes bougent selon les mises, à toi de jouer : https://tropitaffs.vercel.app/paris`);
@@ -155,7 +158,10 @@ module.exports = async (req, res) => {
     } else if (action === "close") {
       if (e.status === "open") e.status = "closed";
     } else if (action === "reopen") {
-      if (e.status === "closed") e.status = "open";
+      if (eff(e) === "closed") { e.status = "open"; if (e.closeAt && e.closeAt <= Date.now()) e.closeAt = null; }
+    } else if (action === "schedule") {
+      const t = (v) => { const n = Math.floor(Number(v)); return n > 0 ? n : null; };
+      e.closeAt = t(body.closeAt); e.startAt = t(body.startAt);
     } else if (action === "hide") {
       e.hidden = !e.hidden;
     } else if (action === "paidout") {
