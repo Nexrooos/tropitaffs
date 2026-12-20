@@ -6,7 +6,7 @@
 <title>TropiTaffs Commandes</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>if(location.hash==="#paris"&&!/^\/paris/.test(location.pathname))location.replace("/paris");if(/^\/paris\/?$/.test(location.pathname))document.documentElement.classList.add("pg-paris")</script>
 <style>
 /* VOICE: joyeux, aventure de dresseur, boutique de village sur une île tropicale
@@ -406,6 +406,97 @@ html.pg-paris nav a.navparis{background:#f2b705;color:#1b1f2a!important}
 
 .btime{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 14px;border-radius:12px;background:#1b1f2a;color:#f3ecdf;font-weight:700;font-size:15px}
 .btime b{color:#f2b705;font-variant-numeric:tabular-nums}.btime small{opacity:.7}
+
+/* ===== Page Paris : direction artistique sobre, type plateforme de paris ===== */
+html.pg-paris{--px:#0a0e13;--p1:#11161d;--p2:#161d26;--pl:#232d3a;--pt:#e7ecf2;--pm:#8b97a7;--pa:#16c784;--pg:#f0b429}
+html.pg-paris body{background:var(--px);color:var(--pt);font-family:Inter,system-ui,sans-serif}
+html.pg-paris #xsnow,html.pg-paris body.xmas>header::after,html.pg-paris body.xmas .logo::after{display:none!important}
+html.pg-paris body>header{background:rgba(10,14,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--pl);box-shadow:none}
+html.pg-paris header nav a{color:var(--pm)!important;font-family:Inter,sans-serif;font-weight:600}
+html.pg-paris header nav a:hover{color:var(--pt)!important}
+html.pg-paris header nav a.navparis{background:var(--pa);color:#04140c!important}
+html.pg-paris footer{background:var(--px);border-top:1px solid var(--pl);color:var(--pm)}
+html.pg-paris .paris{background:radial-gradient(1200px 400px at 50% -120px,#16c78414,transparent 70%),var(--px);color:var(--pt)}
+html.pg-paris .paris .wrap{max-width:980px}
+html.pg-paris .pback{color:var(--pm);font-weight:600;font-size:14px}
+html.pg-paris #paris h2.px{font:800 clamp(26px,4vw,36px)/1.15 Inter,sans-serif;letter-spacing:-.02em;color:var(--pt);margin:6px 0 10px}
+html.pg-paris #paris h2.px .w{display:inline!important;transform:none!important;opacity:1!important}
+html.pg-paris .paris .lead{color:var(--pm);font-size:15px;line-height:1.6;max-width:760px}
+html.pg-paris .paris .lead b{color:var(--pt);font-weight:600}
+html.pg-paris #betApp{gap:18px;margin-top:8px}
+html.pg-paris .bev{background:var(--p1);color:var(--pt);border:1px solid var(--pl);border-radius:14px;box-shadow:0 1px 0 #ffffff08 inset,0 20px 40px -20px #000;padding:22px;gap:16px}
+html.pg-paris .bev h3{font:700 19px/1.3 Inter,sans-serif;letter-spacing:-.01em}
+html.pg-paris .bst{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+html.pg-paris .bst.open{background:#16c7841f;color:var(--pa);box-shadow:inset 0 0 0 1px #16c78455}
+html.pg-paris .bst.open::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pa);margin-right:6px;vertical-align:1px;animation:livep 1.6s ease-in-out infinite}
+@keyframes livep{50%{opacity:.3}}
+html.pg-paris .bst.closed{background:#f0b4291a;color:var(--pg);box-shadow:inset 0 0 0 1px #f0b42955}
+html.pg-paris .bst.settled{background:var(--p2);color:var(--pt);box-shadow:inset 0 0 0 1px var(--pl)}
+html.pg-paris .bst.cancelled{background:#ef44441a;color:#f87171}
+html.pg-paris .bpot{color:var(--pm);font-size:13px;font-weight:500;gap:22px}
+html.pg-paris .bpot b{color:var(--pt);font-size:15px;font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+html.pg-paris .btime{background:var(--p2);border:1px solid var(--pl);border-radius:10px;color:var(--pt);font-weight:500;font-size:14px;gap:8px 28px}
+html.pg-paris .btime .tl{font-style:normal;color:var(--pm);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+html.pg-paris .btime b{color:var(--pt);font-weight:700}
+html.pg-paris [data-bcd]{color:var(--pg)!important}
+/* duel */
+html.pg-paris .bvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:14px;padding:0;background:none}
+html.pg-paris .bvs figure{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--pl);border-radius:12px;padding:18px 14px 14px;gap:10px;transform:none!important}
+html.pg-paris .bvs figure[data-bc]:hover{border-color:#3a4757;background:linear-gradient(180deg,#1b2430,var(--p1))}
+html.pg-paris .bvs figure.sel{border-color:var(--pa);box-shadow:0 0 0 1px var(--pa),0 0 30px -8px #16c78466}
+html.pg-paris .bvs figure.w{border-color:var(--pg)}html.pg-paris .bvs figure.l{opacity:.4}
+html.pg-paris .bvs img{height:clamp(96px,16vw,132px);filter:drop-shadow(0 10px 12px #0009);animation:none!important}
+html.pg-paris .bvs figcaption{font:700 16px Inter,sans-serif;gap:8px;width:100%}
+html.pg-paris .bvs figcaption small{font:800 22px Inter,sans-serif;color:var(--pt);background:var(--px);border:1px solid var(--pl);border-radius:8px;padding:8px 0;margin:0;font-variant-numeric:tabular-nums}
+html.pg-paris .bvs figure.sel figcaption small{border-color:var(--pa);color:var(--pa)}
+html.pg-paris .bvs .bpick{background:none;border:1px solid var(--pl);color:var(--pm);border-radius:8px;font:600 13px Inter,sans-serif;padding:7px 0;width:100%;justify-self:stretch;margin:0}
+html.pg-paris .bvs figure.sel .bpick{background:var(--pa);border-color:var(--pa);color:#04140c}
+html.pg-paris .bvs .vs{font:700 13px Inter,sans-serif;letter-spacing:.12em;color:var(--pm);text-shadow:none;align-self:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--pl);display:grid;place-items:center;background:var(--p1)}
+/* lignes */
+html.pg-paris .bch{gap:8px}
+html.pg-paris .bc{background:var(--p2);border:1px solid var(--pl);border-radius:10px;color:var(--pt);font-family:Inter,sans-serif;padding:10px 12px}
+html.pg-paris .bc:not([disabled]):hover{border-color:#3a4757}
+html.pg-paris .bc .bar{background:linear-gradient(90deg,#16c78418,#16c78408)}
+html.pg-paris .bc .bn{font-weight:600}
+html.pg-paris .bc .bm{color:var(--pm);opacity:1;font-weight:500;font-variant-numeric:tabular-nums}
+html.pg-paris .bc .bo{font:800 15px Inter,sans-serif;color:var(--pt);background:var(--px);border:1px solid var(--pl);border-radius:8px;padding:7px 10px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+html.pg-paris .bc.sel{border-color:var(--pa);box-shadow:none}html.pg-paris .bc.sel .bo{border-color:var(--pa);color:var(--pa)}
+html.pg-paris .bc.win{background:#f0b42912;border-color:var(--pg)}
+html.pg-paris .bhead{border:1px solid var(--pl);border-radius:6px;width:26px;height:26px}
+/* bulletin */
+html.pg-paris .bform{background:var(--p2);border:1px solid var(--pl);border-radius:12px;padding:16px}
+html.pg-paris .bform label{color:var(--pm);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+html.pg-paris .bform input,html.pg-paris .bnew input,html.pg-paris .bnew textarea,html.pg-paris .badm input,html.pg-paris .badm select{background:var(--px)!important;color:var(--pt)!important;border:1px solid var(--pl)!important;border-radius:8px!important;font:500 15px Inter,sans-serif!important;padding:11px 12px!important;text-transform:none;letter-spacing:0}
+html.pg-paris .bform input:focus,html.pg-paris .bnew input:focus,html.pg-paris .bnew textarea:focus{outline:none;border-color:var(--pa)!important;box-shadow:0 0 0 3px #16c78426}
+html.pg-paris .bform .btn{background:var(--pa);color:#04140c;border:0;border-radius:8px;box-shadow:none;font:700 15px Inter,sans-serif;padding:12px 22px;transform:none}
+html.pg-paris .bform .btn:hover{filter:brightness(1.08)}
+html.pg-paris .bgain{color:var(--pa)}
+html.pg-paris #betApp .note{color:var(--pm);font-family:Inter,sans-serif;font-size:13px}
+html.pg-paris #betApp .note b{color:var(--pt)}
+html.pg-paris #betApp .linkbtn{color:var(--pa)}
+html.pg-paris .mine li{background:var(--p2);border:1px solid var(--pl);border-radius:8px;font-size:14px}
+html.pg-paris #betApp .st{font:600 12px Inter,sans-serif;border-radius:6px}
+html.pg-paris #betApp .st.paid{background:#16c7841f;color:var(--pa)}html.pg-paris #betApp .st.pending{background:#f0b4291a;color:var(--pg)}html.pg-paris #betApp .st.refused{background:#ef44441a;color:#f87171}
+html.pg-paris .bwin li{border-color:var(--pl)}
+html.pg-paris #betApp details summary{cursor:pointer;color:var(--pm)}
+html.pg-paris #betApp .msg{font:500 14px Inter,sans-serif;border-width:1px;border-radius:8px;color:var(--pt)}
+/* gestion */
+html.pg-paris .badm{border-top:1px solid var(--pl);padding-top:16px}
+html.pg-paris .badm>b:first-child{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--pm)}
+html.pg-paris .badm table{font-family:Inter,sans-serif}html.pg-paris .badm th{color:var(--pm);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+html.pg-paris .badm td,html.pg-paris .badm th{border-color:var(--pl)}
+html.pg-paris .badm button,html.pg-paris .bnew button{background:var(--p2)!important;color:var(--pt)!important;border:1px solid var(--pl)!important;border-radius:8px;font:600 13px Inter,sans-serif;min-height:36px}
+html.pg-paris .badm button:hover,html.pg-paris .bnew button:hover{border-color:#3a4757!important}
+html.pg-paris .badm button[data-ba^="validate"],html.pg-paris .badm button[data-barm^="settle"],html.pg-paris #bnGo{background:var(--pa)!important;color:#04140c!important;border-color:var(--pa)!important}
+html.pg-paris .badm button[data-ba^="refuse"],html.pg-paris .badm button[data-barm^="cancel"],html.pg-paris .badm button[data-barm^="void"]{color:#f87171!important;border-color:#ef444466!important}
+html.pg-paris .bnew{background:var(--p1);border:1px solid var(--pl);border-radius:14px;color:var(--pt)}
+html.pg-paris .bnew h3{font:700 16px Inter,sans-serif}
+html.pg-paris .bnew label{color:var(--pm);font-weight:500!important;font-size:13px}
+
+html.pg-paris .badm input{width:auto!important;min-width:0}html.pg-paris .badm input[type=datetime-local]{color-scheme:dark}
+html.pg-paris header .me,html.pg-paris header .snd{background:var(--p2)!important;color:var(--pt)!important;border:1px solid var(--pl)!important;box-shadow:none!important}
+html.pg-paris header .me .nm{color:var(--pt)}
+@media(max-width:560px){html.pg-paris .bvs{grid-template-columns:1fr 1fr}html.pg-paris .bvs .vs{display:none}html.pg-paris .bev{padding:16px}}
 </style>
 </head>
 <body>
@@ -1217,7 +1308,7 @@ function betCard(e,msg){
     ${e.desc?`<p style="margin:0">${esc(e.desc)}</p>`:""}
     <div class="bpot"><span>Cagnotte <b>${fmt(e.total)}</b></span><span>Parieurs <b>${e.bettors}</b></span>${e.seed&&!done?`<span title="TropiTaffs mise la même somme sur chaque joueur pour lancer les cotes">dont <b>${fmt(e.seed)}</b> de départ</span>`:""}${done?`<span>Redistribué <b>${fmt(Math.round(e.total*(1-BET.share)))}</b></span>`:""}</div>
     ${e.choices.length===2&&e.choices.every(c=>c.skin)?`<div class="bvs">${e.choices.map((c,i)=>`${i?`<span class="vs">VS</span>`:""}<figure class="${done?(c.id===e.winner?"w":"l"):(sel===c.id?"sel":"")}"${open&&user?` data-bc="${e.id}|${c.id}" role="button" tabindex="0" aria-pressed="${sel===c.id}" aria-label="Parier sur ${esc(c.name)}"`:""}><img src="https://mc-heads.net/body/${encodeURIComponent(c.skin)}/${i?"left/":""}160" alt="Skin de ${esc(c.name)}" height="160" loading="lazy"><figcaption>${done&&c.id===e.winner?"🏆 ":""}${esc(c.name)}<small>${odds(c.odds)}</small>${open&&user?`<span class="bpick">${sel===c.id?"✓ Choisi":"Parier"}</span>`:""}</figcaption></figure>`).join("")}</div>`:""}
-    ${e.closeAt||e.startAt?`<div class="btime">${e.closeAt?`<span>⏳ ${open?`Fin des paris dans <b data-bcd="${e.closeAt}">…</b>`:`Paris fermés depuis ${hhmm(e.closeAt)}`} <small>(${hhmm(e.closeAt)})</small></span>`:""}${e.startAt?`<span>⚔️ Début du match : <b>${hhmm(e.startAt)}</b></span>`:""}</div>`:""}
+    ${e.closeAt||e.startAt?`<div class="btime">${e.closeAt?`<span><i class="tl">${open?"Fin des paris":"Paris"}</i> ${open?`dans <b data-bcd="${e.closeAt}">…</b>`:`fermés depuis <b>${hhmm(e.closeAt)}</b>`}${open?` <small>(${hhmm(e.closeAt)})</small>`:""}</span>`:""}${e.startAt?`<span><i class="tl">Début du match</i> <b>${hhmm(e.startAt)}</b></span>`:""}</div>`:""}
     <div class="bch">${ch}</div>${form}${mine}${wins}${adm}
     <div class="msg ${msg&&msg.ev===e.id?"show "+msg.k:""}" role="status">${msg&&msg.ev===e.id?esc(msg.t):""}</div></article>`;
 }
