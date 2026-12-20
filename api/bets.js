@@ -149,6 +149,16 @@ module.exports = async (req, res) => {
     } else if (action === "seed") {
       if (e.status !== "open" && e.status !== "closed") return res.status(409).json({ error: "Ce match est terminé." });
       if (!addSeed(e, body.amount)) return res.status(400).json({ error: "Montant invalide." });
+    } else if (action === "manual") {
+      // Mise ajoutée à la main par Nexro (pari reçu en MP), même après la fermeture : elle attend son paiement
+      if (e.status === "settled" || e.status === "cancelled") return res.status(409).json({ error: "Ce match est terminé." });
+      const c = e.choices.find((x) => x.id === str(body.choice, 20));
+      const amount = Math.floor(Number(body.amount));
+      const mc = str(body.mc, 16);
+      if (!c) return res.status(400).json({ error: "Choisis le joueur." });
+      if (!(amount >= 1 && amount <= 1e9)) return res.status(400).json({ error: "Mise invalide." });
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(mc)) return res.status(400).json({ error: "Pseudo invalide." });
+      e.bets.push({ id: rid(), uid: "manual:" + mc.toLowerCase(), name: str(body.discord, 40) || mc, mc, choice: c.id, amount, status: body.paid ? "paid" : "pending", at: Date.now(), manual: true, by: user.id });
     } else if (action === "void") {
       // Annuler une mise déjà payée : elle sort de la cagnotte et Nexro rembourse le joueur
       if (!b || b.status !== "paid" || b.uid === HOUSE) return res.status(404).json({ error: "Mise introuvable." });
