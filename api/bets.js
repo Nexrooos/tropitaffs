@@ -107,6 +107,8 @@ module.exports = async (req, res) => {
       if (e.bets.filter((b) => b.uid === user.id && b.status === "pending").length >= 5) return res.status(429).json({ error: "Tu as déjà 5 paris en attente de paiement sur ce match. Paie-les à Nexro d'abord." });
       e.bets.push({ id: rid(), uid: user.id, name: user.global_name || user.username, mc, choice: c.id, amount, status: "pending", at: Date.now() });
       await save(e);
+      const pend = e.bets.filter((b) => b.status === "pending").length;
+      await announce(`<@${BET_ADMINS[0]}> 🎲 **Nouveau pari** sur *${e.title}* : **${mc}** (@${user.username}) mise **${fmt(amount)}** sur **${c.name}**. À valider quand il t'a payé (${pend} pari${pend > 1 ? "s" : ""} en attente) : https://tropitaffs.vercel.app/paris`, [BET_ADMINS[0]]);
       return reply();
     }
 
